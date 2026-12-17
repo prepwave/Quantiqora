@@ -92,12 +92,12 @@ export function Footer() {
             <div className="space-y-2 text-sm text-muted">
               <p className="flex items-center gap-2">
                 <Mail className="h-4 w-4 text-primary" aria-hidden="true" />
-                <a
-                  href="mailto:hello@quantiqora.edu"
-                  className="hover:text-primary hover:underline"
+                <Link
+                  href="/contact"
+                  className="font-medium text-primary hover:underline"
                 >
-                  hello@quantiqora.edu
-                </a>
+                  Send a Message / Contribute
+                </Link>
               </p>
               <p className="flex items-center gap-2">
                 <MapPin className="h-4 w-4 text-primary" aria-hidden="true" />
