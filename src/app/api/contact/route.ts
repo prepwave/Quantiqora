@@ -82,33 +82,16 @@ export async function POST(request: Request) {
       }
     }
 
-    // 2. Send via Web3Forms if WEB3FORMS_ACCESS_KEY is configured
+    // 2. Return public Web3Forms accessKey for browser-originated delivery
+    // (Web3Forms blocks server-side Worker IPs via bot protection; the UUID never exposes recipient email)
     if (process.env.WEB3FORMS_ACCESS_KEY) {
-      const w3Res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-          Origin: "https://quantiqora.push9338.workers.dev",
-          Referer: "https://quantiqora.push9338.workers.dev/contact",
-          "User-Agent": "Mozilla/5.0",
-        },
-        body: JSON.stringify({
-          access_key: process.env.WEB3FORMS_ACCESS_KEY,
-          name,
-          email: senderEmail,
-          subject: emailSubject,
-          message: `Type: ${type}\nSubject: ${subject}\n\n${message}`,
-        }),
+      return NextResponse.json({
+        success: true,
+        deliveredBy: "web3forms-client",
+        web3formsKey: process.env.WEB3FORMS_ACCESS_KEY,
+        emailSubject,
+        message: "Sending message...",
       });
-
-      if (w3Res.ok) {
-        return NextResponse.json({
-          success: true,
-          deliveredBy: "web3forms",
-          message: "Message sent successfully! Thank you for contacting Quantiqora.",
-        });
-      }
     }
 
     // 3. Fallback: Saved in Admin Inbox (/admin) without external rate-limit failure

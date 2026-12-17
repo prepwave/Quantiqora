@@ -34,6 +34,9 @@ export function ContactForm() {
 
       const data = (await res.json()) as {
         success?: boolean;
+        deliveredBy?: string;
+        web3formsKey?: string;
+        emailSubject?: string;
         message?: string;
         error?: string;
       };
@@ -43,9 +46,42 @@ export function ContactForm() {
         return;
       }
 
-      setSuccessMessage(
-        data.message || "Your message has been sent successfully!"
-      );
+      if (data.deliveredBy === "web3forms-client" && data.web3formsKey) {
+        const w3Res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            access_key: data.web3formsKey,
+            name: name.trim(),
+            email: email.trim(),
+            subject: data.emailSubject || subject.trim() || "Quantiqora Contact",
+            message: `Type: ${type}\nSubject: ${subject.trim()}\n\n${message.trim()}`,
+          }),
+        });
+
+        const w3Data = (await w3Res.json().catch(() => ({}))) as {
+          success?: boolean;
+          message?: string;
+        };
+
+        if (!w3Res.ok || !w3Data.success) {
+          setError(
+            w3Data.message || "Could not deliver email right now. Please retry."
+          );
+          return;
+        }
+
+        setSuccessMessage(
+          "Message sent successfully! Thank you for contacting Quantiqora."
+        );
+      } else {
+        setSuccessMessage(
+          data.message || "Your message has been sent successfully!"
+        );
+      }
       setName("");
       setEmail("");
       setSubject("");
