@@ -62,26 +62,51 @@ export default function TermsPage() {
 
         <section className="space-y-3 text-sm leading-relaxed text-muted sm:text-base">
           <h2 className="text-lg font-bold text-foreground">
-            3. Copyright &amp; Content Takedown Policy
+            3. No Ownership Claimed &amp; Attribution
           </h2>
           <p>
-            We respect the intellectual property rights of authors, publishers,
-            and educators under the{" "}
-            <strong>Indian Copyright Act, 1957</strong>. If you are a copyright
-            owner or authorized representative and believe any linked resource
-            infringes your rights, please submit a removal request via our{" "}
-            <Link href="/contact" className="font-semibold text-primary underline">
-              Contact Page
-            </Link>{" "}
-            (select <em>Report Broken Link</em> or <em>General Inquiry</em> and
-            mention the resource title). We will promptly review and remove the
-            link.
+            Quantiqora claims <strong>no ownership or copyright</strong> over
+            any third-party university question papers, syllabi, handwritten
+            notes, commercial study guides, or video lectures linked on this
+            platform. All copyrights, trademarks, book titles, and university
+            names belong strictly to their respective authors, publishers,
+            educators, and universities. Resources are indexed purely for{" "}
+            <strong>free, non-commercial educational reference</strong>.
           </p>
         </section>
 
         <section className="space-y-3 text-sm leading-relaxed text-muted sm:text-base">
           <h2 className="text-lg font-bold text-foreground">
-            4. Limitation of Liability
+            4. 24–48 Hour Copyright Takedown Guarantee (IT Rules, 2021)
+          </h2>
+          <p>
+            We respect the intellectual property rights of creators and
+            publishers under the <strong>Indian Copyright Act, 1957</strong> and
+            comply with due-diligence obligations under the{" "}
+            <strong>IT Rules, 2021</strong>. If you are a copyright owner or
+            authorized representative and want any linked resource removed:
+          </p>
+          <ul className="list-disc space-y-1.5 pl-5">
+            <li>
+              Submit a takedown request via our{" "}
+              <Link
+                href="/contact"
+                className="font-semibold text-primary underline"
+              >
+                Contact &amp; Grievance Form
+              </Link>{" "}
+              (include the resource title/URL and brief proof of ownership).
+            </li>
+            <li>
+              Upon receiving a valid request, we commit to reviewing and{" "}
+              <strong>permanently removing the link within 24–48 hours</strong>.
+            </li>
+          </ul>
+        </section>
+
+        <section className="space-y-3 text-sm leading-relaxed text-muted sm:text-base">
+          <h2 className="text-lg font-bold text-foreground">
+            5. Limitation of Liability
           </h2>
           <p>
             While we strive for accuracy in semester, branch, and subject-code
