@@ -1,37 +1,55 @@
-import { promises as fs } from "fs";
-import path from "path";
-import {
-  RESOURCES,
-  SUBJECTS,
-  type Resource,
-  type SubjectItem,
-} from "@/data/resources";
+import bundledDb from "../../data/db.json";
+import type { Resource, SubjectItem } from "@/data/resources";
 
-interface ServerDatabase {
+export interface ServerDatabase {
   subjects: SubjectItem[];
   resources: Resource[];
 }
 
-const DB_PATH = path.join(process.cwd(), "data", "db.json");
+const initialDb: ServerDatabase = {
+  subjects: Array.isArray(bundledDb.subjects)
+    ? (bundledDb.subjects as SubjectItem[])
+    : [],
+  resources: Array.isArray(bundledDb.resources)
+    ? (bundledDb.resources as Resource[])
+    : [],
+};
+
+// In-memory store for edge/serverless runtimes where filesystem is read-only
+let memoryDb: ServerDatabase = {
+  subjects: [...initialDb.subjects],
+  resources: [...initialDb.resources],
+};
 
 export async function readServerDb(): Promise<ServerDatabase> {
   try {
-    const raw = await fs.readFile(DB_PATH, "utf8");
+    const fs = await import("fs/promises");
+    const path = await import("path");
+    const dbPath = path.join(process.cwd(), "data", "db.json");
+    const raw = await fs.readFile(dbPath, "utf8");
     const parsed = JSON.parse(raw) as Partial<ServerDatabase>;
     return {
-      subjects: Array.isArray(parsed.subjects) ? parsed.subjects : SUBJECTS,
-      resources: Array.isArray(parsed.resources) ? parsed.resources : RESOURCES,
+      subjects: Array.isArray(parsed.subjects)
+        ? parsed.subjects
+        : memoryDb.subjects,
+      resources: Array.isArray(parsed.resources)
+        ? parsed.resources
+        : memoryDb.resources,
     };
   } catch {
-    return {
-      subjects: [...SUBJECTS],
-      resources: [...RESOURCES],
-    };
+    return memoryDb;
   }
 }
 
 export async function writeServerDb(db: ServerDatabase): Promise<void> {
-  const dir = path.dirname(DB_PATH);
-  await fs.mkdir(dir, { recursive: true });
-  await fs.writeFile(DB_PATH, JSON.stringify(db, null, 2), "utf8");
+  memoryDb = db;
+  try {
+    const fs = await import("fs/promises");
+    const path = await import("path");
+    const dbPath = path.join(process.cwd(), "data", "db.json");
+    await fs.mkdir(path.dirname(dbPath), { recursive: true });
+    await fs.writeFile(dbPath, JSON.stringify(db, null, 2), "utf8");
+  } catch {
+    // Filesystem is read-only on Cloudflare Workers; keep updated in memory
+  }
 }
