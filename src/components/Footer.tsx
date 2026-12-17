@@ -112,10 +112,20 @@ export function Footer() {
             &copy; {new Date().getFullYear()} Quantiqora. Built for students, by
             students.
           </p>
-          <p>
-            PDFs are hosted externally on Google Drive. Quantiqora indexes links
-            for educational convenience.
-          </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/privacy-policy" className="hover:text-primary hover:underline">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="hover:text-primary hover:underline">
+              Terms &amp; Copyright
+            </Link>
+            <Link href="/cookies" className="hover:text-primary hover:underline">
+              Cookie Policy
+            </Link>
+            <Link href="/contact" className="hover:text-primary hover:underline">
+              Grievance / Takedown
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
