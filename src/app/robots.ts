@@ -8,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://quantiqora.vercel.app/sitemap.xml",
+    sitemap: "https://quantiqora.push9338.workers.dev/sitemap.xml",
   };
 }

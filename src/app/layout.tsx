@@ -17,7 +17,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://quantiqora.vercel.app"),
+  metadataBase: new URL("https://quantiqora.push9338.workers.dev"),
   title: {
     default: "Quantiqora | Your Complete Exam Preparation Hub",
     template: "%s | Quantiqora",
@@ -36,17 +36,26 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://quantiqora.vercel.app",
+    url: "https://quantiqora.push9338.workers.dev",
     siteName: "Quantiqora",
     title: "Quantiqora | Your Complete Exam Preparation Hub",
     description:
       "Free AKTU PYQs, Quantum solutions, handwritten & typed notes, important questions, and syllabus organized semester-wise.",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 675,
+        alt: "Quantiqora | Your Complete Exam Preparation Hub",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Quantiqora | Your Complete Exam Preparation Hub",
     description:
       "AKTU PYQs, Quantum solutions, notes, and exam prep resources in one place.",
+    images: ["/og-image.jpg"],
   },
 };
 
