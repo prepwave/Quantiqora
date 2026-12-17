@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --background: #fffdf2;
+  --surface: #ffffff;
+  --surface-elevated: #f6f8ed;
+  --foreground: #17251b;
+  --muted-foreground: #46584b;
+  --primary: #064e3b;
+  --primary-hover: #14532d;
+  --primary-foreground: #fffdf2;
+  --secondary: #e8f0df;
+  --secondary-foreground: #14532d;
+  --accent: #e9a23b;
+  --accent-foreground: #17251b;
+  --border: #d5e0ca;
+  --ring: #064e3b;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+  --background: #0b140e;
+  --surface: #121f17;
+  --surface-elevated: #192b20;
+  --foreground: #f2f6ee;
+  --muted-foreground: #a5b8aa;
+  --primary: #10b981;
+  --primary-hover: #34d399;
+  --primary-foreground: #07140d;
+  --secondary: #1b3123;
+  --secondary-foreground: #d1fae5;
+  --accent: #e9a23b;
+  --accent-foreground: #17251b;
+  --border: #253d2d;
+  --ring: #34d399;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+/* Native <dialog> modal scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(23, 37, 27, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+/* Accessible focus styles */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}

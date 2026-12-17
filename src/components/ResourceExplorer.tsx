@@ -1,0 +1,289 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Compass, SlidersHorizontal } from "lucide-react";
+import { type ResourceCategory } from "@/data/resources";
+import { useResources } from "@/lib/store";
+import { cn } from "@/lib/utils";
+import { SearchBar } from "./SearchBar";
+import { SemesterSelector } from "./SemesterSelector";
+import { FilterSidebar, type FilterState } from "./FilterSidebar";
+import { ResourceGrid } from "./ResourceGrid";
+import { Pagination } from "./Pagination";
+import { EmptyState } from "./EmptyState";
+import { GuidedStudyNavigator } from "./GuidedStudyNavigator";
+
+interface ResourceExplorerProps {
+  defaultCategory?: ResourceCategory | "all";
+  hideCategoryFilter?: boolean;
+  pageSize?: number;
+}
+
+export function ResourceExplorer(props: ResourceExplorerProps) {
+  const searchParams = useSearchParams();
+  return <ResourceExplorerInner key={searchParams.toString()} {...props} />;
+}
+
+function ResourceExplorerInner({
+  defaultCategory = "all",
+  hideCategoryFilter = false,
+  pageSize = 9,
+}: ResourceExplorerProps) {
+  const searchParams = useSearchParams();
+  const resources = useResources();
+
+  const hasInitialSearchOrFilter = Boolean(
+    searchParams.get("q") ||
+      searchParams.get("semester") ||
+      searchParams.get("subject")
+  );
+
+  const [viewMode, setViewMode] = useState<"guided" | "filter">(
+    hasInitialSearchOrFilter ? "filter" : "guided"
+  );
+
+  const [query, setQuery] = useState(() => searchParams.get("q") ?? "");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [filters, setFilters] = useState<FilterState>(() => {
+    const semParam = searchParams.get("semester");
+    const catParam = searchParams.get("category") as ResourceCategory | null;
+    const subParam = searchParams.get("subject");
+
+    return {
+      semester:
+        semParam && !Number.isNaN(Number(semParam)) ? Number(semParam) : "all",
+      year: "all",
+      branch: "all",
+      subject: subParam ?? "all",
+      category: catParam ?? defaultCategory,
+      subCategory: "all",
+    };
+  });
+
+  const categoryPool = useMemo(() => {
+    if (hideCategoryFilter && defaultCategory !== "all") {
+      return resources.filter((r) => r.category === defaultCategory);
+    }
+    return resources;
+  }, [defaultCategory, hideCategoryFilter, resources]);
+
+  const availableYears = useMemo(() => {
+    return Array.from(new Set(categoryPool.map((r) => r.year))).sort(
+      (a, b) => b - a
+    );
+  }, [categoryPool]);
+
+  const availableSubjects = useMemo(() => {
+    return Array.from(new Set(categoryPool.map((r) => r.subject))).sort();
+  }, [categoryPool]);
+
+  const availableSubCategories = useMemo(() => {
+    return Array.from(
+      new Set(
+        categoryPool
+          .map((r) => r.subCategory)
+          .filter((v): v is string => Boolean(v))
+      )
+    ).sort();
+  }, [categoryPool]);
+
+  const filteredResources = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase();
+
+    return resources.filter((item) => {
+      if (filters.category !== "all" && item.category !== filters.category) {
+        return false;
+      }
+      if (filters.semester !== "all" && item.semester !== filters.semester) {
+        return false;
+      }
+      if (filters.year !== "all" && item.year !== filters.year) {
+        return false;
+      }
+      if (
+        filters.branch !== "all" &&
+        item.branch !== filters.branch &&
+        item.branch !== "All Branches" &&
+        !(filters.branch === "IT" && item.branch === "CSE")
+      ) {
+        return false;
+      }
+      if (filters.subject !== "all" && item.subject !== filters.subject) {
+        return false;
+      }
+      if (
+        filters.subCategory !== "all" &&
+        item.subCategory !== filters.subCategory
+      ) {
+        return false;
+      }
+
+      if (normalizedQuery) {
+        const haystack = [
+          item.title,
+          item.subject,
+          item.subjectCode,
+          item.description,
+          item.unit ?? "",
+          String(item.year),
+          `sem ${item.semester}`,
+          `semester ${item.semester}`,
+          item.branch,
+          item.category,
+          item.subCategory ?? "",
+        ]
+          .join(" ")
+          .toLowerCase();
+
+        if (!haystack.includes(normalizedQuery)) {
+          return false;
+        }
+      }
+
+      return true;
+    });
+  }, [filters, query, resources]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredResources.length / pageSize));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginatedResources = filteredResources.slice(
+    (safePage - 1) * pageSize,
+    safePage * pageSize
+  );
+
+  const updateFilters = (next: Partial<FilterState>) => {
+    setFilters((prev) => ({ ...prev, ...next }));
+    setCurrentPage(1);
+  };
+
+  const resetAll = () => {
+    setQuery("");
+    setFilters({
+      semester: "all",
+      year: "all",
+      branch: "all",
+      subject: "all",
+      category: defaultCategory,
+      subCategory: "all",
+    });
+    setCurrentPage(1);
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Mode Switcher */}
+      <div className="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={() => setViewMode("guided")}
+          className={cn(
+            "inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors",
+            viewMode === "guided"
+              ? "bg-primary text-primary-foreground shadow-sm"
+              : "border border-border bg-surface text-foreground hover:bg-secondary"
+          )}
+        >
+          <Compass className="h-4 w-4" aria-hidden="true" />
+          Year &rarr; Branch &rarr; Subject
+        </button>
+        <button
+          type="button"
+          onClick={() => setViewMode("filter")}
+          className={cn(
+            "inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors",
+            viewMode === "filter"
+              ? "bg-primary text-primary-foreground shadow-sm"
+              : "border border-border bg-surface text-foreground hover:bg-secondary"
+          )}
+        >
+          <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+          Search &amp; All Filters
+        </button>
+      </div>
+
+      {viewMode === "guided" ? (
+        <GuidedStudyNavigator defaultCategory={defaultCategory} />
+      ) : (
+        <div>
+          <div className="mb-6 space-y-4">
+            <SearchBar
+              value={query}
+              onChange={(val) => {
+                setQuery(val);
+                setCurrentPage(1);
+              }}
+            />
+            <SemesterSelector
+              selectedSemester={filters.semester}
+              onSelect={(sem) => updateFilters({ semester: sem })}
+            />
+          </div>
+
+          <div className="grid min-w-0 gap-6 lg:grid-cols-[260px_minmax(0,1fr)]">
+            <FilterSidebar
+              filters={filters}
+              onChange={updateFilters}
+              onReset={resetAll}
+              availableYears={availableYears}
+              availableSubjects={availableSubjects}
+              availableSubCategories={availableSubCategories}
+              hideCategoryFilter={hideCategoryFilter}
+            />
+
+            <div className="min-w-0">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
+                <p>
+                  Showing{" "}
+                  <span className="font-semibold text-foreground">
+                    {filteredResources.length}
+                  </span>{" "}
+                  {filteredResources.length === 1 ? "resource" : "resources"}
+                </p>
+                {(query ||
+                  filters.semester !== "all" ||
+                  filters.year !== "all" ||
+                  filters.branch !== "all" ||
+                  filters.subject !== "all" ||
+                  filters.subCategory !== "all") && (
+                  <button
+                    type="button"
+                    onClick={resetAll}
+                    className="text-xs font-semibold text-primary hover:underline"
+                  >
+                    Reset all filters
+                  </button>
+                )}
+              </div>
+
+              {paginatedResources.length > 0 ? (
+                <>
+                  <ResourceGrid resources={paginatedResources} />
+                  <Pagination
+                    currentPage={safePage}
+                    totalPages={totalPages}
+                    onPageChange={setCurrentPage}
+                  />
+                </>
+              ) : (
+                <EmptyState
+                  title={
+                    resources.length === 0
+                      ? "No resources uploaded yet"
+                      : undefined
+                  }
+                  description={
+                    resources.length === 0
+                      ? "Admin panel (/admin) se subjects aur unit-wise PDFs & video links add karein."
+                      : undefined
+                  }
+                  onReset={resources.length > 0 ? resetAll : undefined}
+                />
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

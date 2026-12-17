@@ -1,0 +1,943 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import {
+  BookPlus,
+  Check,
+  Copy,
+  Download,
+  Eye,
+  EyeOff,
+  FileUp,
+  Loader2,
+  LogIn,
+  LogOut,
+  Plus,
+  Shield,
+  Trash2,
+  Video,
+} from "lucide-react";
+import {
+  BRANCHES,
+  CATEGORY_META,
+  UNIT_OPTIONS,
+  type Resource,
+  type ResourceCategory,
+  type SubjectItem,
+} from "@/data/resources";
+import { parseGoogleDriveUrl } from "@/lib/drive";
+import {
+  addCustomResource,
+  addCustomSubject,
+  deleteCustomResource,
+  deleteCustomSubject,
+  useResources,
+  useSubjects,
+} from "@/lib/store";
+import { cn } from "@/lib/utils";
+
+type AdminTab = "subjects" | "upload" | "manage";
+
+export function AdminDashboard() {
+  const [authChecked, setAuthChecked] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [adminEmail, setAdminEmail] = useState<string | null>(null);
+
+  const subjects = useSubjects();
+  const resources = useResources();
+
+  // Login form state
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [authError, setAuthError] = useState("");
+  const [submittingAuth, setSubmittingAuth] = useState(false);
+
+  // Active tab
+  const [activeTab, setActiveTab] = useState<AdminTab>("subjects");
+  const [statusMessage, setStatusMessage] = useState("");
+
+  // Subject form state
+  const [subName, setSubName] = useState("");
+  const [subCode, setSubCode] = useState("");
+  const [subCourse, setSubCourse] = useState("B.Tech");
+  const [subBranch, setSubBranch] = useState<SubjectItem["branch"]>("CSE");
+  const [subSemester, setSubSemester] = useState<SubjectItem["semester"]>(1);
+  const [subYear, setSubYear] = useState(2026);
+
+  // Unit-wise Resource upload form state
+  const [selectedSubjectId, setSelectedSubjectId] = useState("");
+  const [resTitle, setResTitle] = useState("");
+  const [resCategory, setResCategory] =
+    useState<ResourceCategory>("notes");
+  const [resSubCategory, setResSubCategory] = useState("");
+  const [resUnit, setResUnit] = useState<string>("Unit 1");
+  const [resDescription, setResDescription] = useState("");
+  const [resFileUrl, setResFileUrl] = useState("");
+  const [resVideoUrl, setResVideoUrl] = useState("");
+  const [resSolutionVideoUrl, setResSolutionVideoUrl] = useState("");
+  const [resFeatured, setResFeatured] = useState(false);
+
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/admin/session", { cache: "no-store" })
+      .then((res) => res.json())
+      .then((data: { authenticated?: boolean; email?: string | null }) => {
+        if (!active) return;
+        setIsAuthenticated(Boolean(data.authenticated));
+        setAdminEmail(data.email ?? null);
+        setAuthChecked(true);
+      })
+      .catch(() => {
+        if (!active) return;
+        setIsAuthenticated(false);
+        setAuthChecked(true);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setAuthError("");
+    setSubmittingAuth(true);
+
+    try {
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: email.trim(),
+          password,
+        }),
+      });
+
+      const data = (await res.json()) as {
+        authenticated?: boolean;
+        email?: string;
+        error?: string;
+      };
+
+      if (!res.ok || !data.authenticated) {
+        setAuthError(
+          data.error || "Unauthorized: Only the configured admin can sign in."
+        );
+        return;
+      }
+
+      setIsAuthenticated(true);
+      setAdminEmail(data.email ?? email.trim());
+      setPassword("");
+    } catch {
+      setAuthError("Unable to reach authentication server. Please retry.");
+    } finally {
+      setSubmittingAuth(false);
+    }
+  };
+
+  const handleLogout = async () => {
+    await fetch("/api/admin/logout", { method: "POST" });
+    setIsAuthenticated(false);
+    setAdminEmail(null);
+  };
+
+  const showNotice = (msg: string) => {
+    setStatusMessage(msg);
+    setTimeout(() => setStatusMessage(""), 4000);
+  };
+
+  const handleAddSubject = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!subName.trim() || !subCode.trim()) return;
+
+    const newSubject: SubjectItem = {
+      id: `${subCode.trim().toLowerCase()}-${Date.now()}`,
+      name: subName.trim(),
+      code: subCode.trim().toUpperCase(),
+      course: subCourse.trim() || "B.Tech",
+      branch: subBranch,
+      semester: subSemester,
+      year: subYear,
+    };
+
+    const ok = await addCustomSubject(newSubject);
+    if (!ok) {
+      showNotice("Failed to save subject. Please check your admin session.");
+      return;
+    }
+
+    setSelectedSubjectId(newSubject.id);
+    setSubName("");
+    setSubCode("");
+    showNotice(`Subject "${newSubject.name} (${newSubject.code})" added.`);
+  };
+
+  const handleAddResource = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const subjectObj =
+      subjects.find((s) => s.id === selectedSubjectId) ?? subjects[0];
+    if (!subjectObj) {
+      showNotice("Please add a subject first before uploading unit content.");
+      setActiveTab("subjects");
+      return;
+    }
+
+    if (!resTitle.trim()) return;
+
+    const newResource: Resource = {
+      id: `${subjectObj.code.toLowerCase()}-${resCategory}-${Date.now()}`,
+      title: resTitle.trim(),
+      subject: subjectObj.name,
+      subjectCode: subjectObj.code,
+      course: subjectObj.course,
+      branch: subjectObj.branch,
+      semester: subjectObj.semester,
+      year: subjectObj.year,
+      category: resCategory,
+      subCategory: resSubCategory.trim() || undefined,
+      unit: resUnit,
+      description:
+        resDescription.trim() ||
+        `${subjectObj.name} (${subjectObj.code}) — ${resUnit} ${CATEGORY_META[resCategory].shortLabel}.`,
+      fileUrl: resFileUrl.trim(),
+      videoUrl: resVideoUrl.trim() || undefined,
+      solutionVideoUrl: resSolutionVideoUrl.trim() || undefined,
+      university: "AKTU",
+      fileType: "PDF",
+      dateAdded: new Date().toISOString().slice(0, 10),
+      featured: resFeatured,
+    };
+
+    const ok = await addCustomResource(newResource);
+    if (!ok) {
+      showNotice("Failed to publish resource. Please check your admin session.");
+      return;
+    }
+
+    setResTitle("");
+    setResDescription("");
+    setResFileUrl("");
+    setResVideoUrl("");
+    setResSolutionVideoUrl("");
+    setResSubCategory("");
+    setResFeatured(false);
+    showNotice(
+      `Added "${newResource.title}" (${newResource.unit}) to ${newResource.subject}.`
+    );
+  };
+
+  const generateTypeScriptExport = () => {
+    return `export const SUBJECTS: SubjectItem[] = ${JSON.stringify(
+      subjects,
+      null,
+      2
+    )};\n\nexport const RESOURCES: Resource[] = ${JSON.stringify(
+      resources,
+      null,
+      2
+    )};`;
+  };
+
+  const handleCopyExport = async () => {
+    try {
+      await navigator.clipboard.writeText(generateTypeScriptExport());
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      showNotice("Could not copy automatically. Use Download JSON instead.");
+    }
+  };
+
+  const handleDownloadJson = () => {
+    const blob = new Blob(
+      [JSON.stringify({ subjects, resources }, null, 2)],
+      { type: "application/json" }
+    );
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "quantiqora-data.json";
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const driveCheck = parseGoogleDriveUrl(resFileUrl);
+
+  if (!authChecked) {
+    return (
+      <div className="mx-auto flex max-w-md items-center justify-center rounded-2xl border border-border bg-surface p-10 text-sm text-muted">
+        <Loader2 className="mr-2 h-4 w-4 animate-spin text-primary" />
+        Verifying admin session...
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return (
+      <div className="mx-auto max-w-md rounded-2xl border border-border bg-surface p-6 shadow-sm sm:p-8">
+        <div className="mb-6 flex items-center gap-3">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+            <Shield className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <div>
+            <h1 className="text-xl font-extrabold text-foreground">
+              Admin Login
+            </h1>
+            <p className="text-xs text-muted">
+              Authorized admin access only
+            </p>
+          </div>
+        </div>
+
+        <form onSubmit={handleLogin} className="space-y-4">
+          <div>
+            <label
+              htmlFor="admin-email"
+              className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted"
+            >
+              Admin Email
+            </label>
+            <input
+              id="admin-email"
+              type="email"
+              required
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Enter authorized admin email"
+              className="h-11 w-full rounded-xl border border-border bg-background px-3.5 text-sm text-foreground focus:border-primary focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="admin-password"
+              className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted"
+            >
+              Password
+            </label>
+            <div className="relative">
+              <input
+                id="admin-password"
+                type={showPassword ? "text" : "password"}
+                required
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter admin password"
+                className="h-11 w-full rounded-xl border border-border bg-background pl-3.5 pr-10 text-sm text-foreground focus:border-primary focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted hover:bg-secondary hover:text-foreground"
+              >
+                {showPassword ? (
+                  <EyeOff className="h-4 w-4" aria-hidden="true" />
+                ) : (
+                  <Eye className="h-4 w-4" aria-hidden="true" />
+                )}
+              </button>
+            </div>
+          </div>
+
+          {authError && (
+            <p role="alert" className="text-xs font-medium text-red-600">
+              {authError}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            disabled={submittingAuth}
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover disabled:opacity-60"
+          >
+            {submittingAuth ? (
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+            ) : (
+              <LogIn className="h-4 w-4" aria-hidden="true" />
+            )}
+            {submittingAuth ? "Signing in..." : "Login to Admin Panel"}
+          </button>
+        </form>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-6">
+      {/* Header Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-surface p-5">
+        <div>
+          <h1 className="text-2xl font-extrabold text-foreground">
+            Quantiqora Admin Panel
+          </h1>
+          <p className="text-sm text-muted">
+            Signed in as{" "}
+            <span className="font-semibold text-primary">{adminEmail}</span>
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface-elevated px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
+        >
+          <LogOut className="h-4 w-4" aria-hidden="true" />
+          Logout
+        </button>
+      </div>
+
+      {statusMessage && (
+        <div
+          role="status"
+          className="rounded-xl border border-primary/30 bg-secondary px-4 py-3 text-sm font-medium text-secondary-foreground"
+        >
+          {statusMessage}
+        </div>
+      )}
+
+      {/* Tabs */}
+      <div className="flex flex-wrap gap-2 border-b border-border pb-3">
+        <button
+          type="button"
+          onClick={() => setActiveTab("subjects")}
+          className={cn(
+            "inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors",
+            activeTab === "subjects"
+              ? "bg-primary text-primary-foreground"
+              : "border border-border bg-surface text-foreground hover:bg-secondary"
+          )}
+        >
+          <BookPlus className="h-4 w-4" aria-hidden="true" />
+          1. Add Subjects ({subjects.length})
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab("upload")}
+          className={cn(
+            "inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors",
+            activeTab === "upload"
+              ? "bg-primary text-primary-foreground"
+              : "border border-border bg-surface text-foreground hover:bg-secondary"
+          )}
+        >
+          <FileUp className="h-4 w-4" aria-hidden="true" />
+          2. Upload Unit-wise PDF &amp; Videos
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab("manage")}
+          className={cn(
+            "inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors",
+            activeTab === "manage"
+              ? "bg-primary text-primary-foreground"
+              : "border border-border bg-surface text-foreground hover:bg-secondary"
+          )}
+        >
+          <Download className="h-4 w-4" aria-hidden="true" />
+          3. Manage &amp; Export ({resources.length})
+        </button>
+      </div>
+
+      {/* Tab 1: Add Subjects */}
+      {activeTab === "subjects" && (
+        <div className="grid gap-6 lg:grid-cols-2">
+          <form
+            onSubmit={handleAddSubject}
+            className="space-y-4 rounded-2xl border border-border bg-surface p-6"
+          >
+            <h2 className="text-lg font-bold text-foreground">
+              Add New Subject
+            </h2>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="sm:col-span-2">
+                <label
+                  htmlFor="sub-name"
+                  className="mb-1 block text-xs font-semibold uppercase text-muted"
+                >
+                  Subject Name *
+                </label>
+                <input
+                  id="sub-name"
+                  type="text"
+                  required
+                  value={subName}
+                  onChange={(e) => setSubName(e.target.value)}
+                  placeholder="e.g. Database Management System"
+                  className="h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground focus:border-primary focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="sub-code"
+                  className="mb-1 block text-xs font-semibold uppercase text-muted"
+                >
+                  Subject Code *
+                </label>
+                <input
+                  id="sub-code"
+                  type="text"
+                  required
+                  value={subCode}
+                  onChange={(e) => setSubCode(e.target.value)}
+                  placeholder="e.g. BCS501"
+                  className="h-10 w-full rounded-xl border border-border bg-background px-3 font-mono text-sm text-foreground focus:border-primary focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="sub-course"
+                  className="mb-1 block text-xs font-semibold uppercase text-muted"
+                >
+                  Course
+                </label>
+                <input
+                  id="sub-course"
+                  type="text"
+                  value={subCourse}
+                  onChange={(e) => setSubCourse(e.target.value)}
+                  placeholder="B.Tech"
+                  className="h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground focus:border-primary focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="sub-branch"
+                  className="mb-1 block text-xs font-semibold uppercase text-muted"
+                >
+                  Branch
+                </label>
+                <select
+                  id="sub-branch"
+                  value={subBranch}
+                  onChange={(e) =>
+                    setSubBranch(e.target.value as SubjectItem["branch"])
+                  }
+                  className="h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground focus:border-primary focus:outline-none"
+                >
+                  {BRANCHES.map((b) => (
+                    <option key={b} value={b}>
+                      {b}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="sub-sem"
+                  className="mb-1 block text-xs font-semibold uppercase text-muted"
+                >
+                  Semester
+                </label>
+                <select
+                  id="sub-sem"
+                  value={subSemester}
+                  onChange={(e) =>
+                    setSubSemester(
+                      Number(e.target.value) as SubjectItem["semester"]
+                    )
+                  }
+                  className="h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground focus:border-primary focus:outline-none"
+                >
+                  {[1, 2, 3, 4, 5, 6, 7, 8].map((s) => (
+                    <option key={s} value={s}>
+                      Semester {s}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="sub-year"
+                  className="mb-1 block text-xs font-semibold uppercase text-muted"
+                >
+                  Academic Year
+                </label>
+                <input
+                  id="sub-year"
+                  type="number"
+                  min={2015}
+                  max={2035}
+                  value={subYear}
+                  onChange={(e) => setSubYear(Number(e.target.value))}
+                  className="h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground focus:border-primary focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
+            >
+              <Plus className="h-4 w-4" aria-hidden="true" />
+              Save Subject
+            </button>
+          </form>
+
+          <div className="rounded-2xl border border-border bg-surface p-6">
+            <h2 className="mb-4 text-lg font-bold text-foreground">
+              Added Subjects ({subjects.length})
+            </h2>
+            {subjects.length === 0 ? (
+              <p className="text-sm text-muted">
+                No subjects added yet. Use the form on the left to add your
+                first subject.
+              </p>
+            ) : (
+              <ul className="space-y-2.5">
+                {subjects.map((sub) => (
+                  <li
+                    key={sub.id}
+                    className="flex items-center justify-between gap-3 rounded-xl border border-border bg-surface-elevated px-4 py-3"
+                  >
+                    <div>
+                      <p className="text-sm font-bold text-foreground">
+                        {sub.name}{" "}
+                        <span className="font-mono text-xs text-primary">
+                          ({sub.code})
+                        </span>
+                      </p>
+                      <p className="text-xs text-muted">
+                        {sub.course} &bull; {sub.branch} &bull; Sem{" "}
+                        {sub.semester} &bull; {sub.year}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => void deleteCustomSubject(sub.id)}
+                      aria-label={`Delete ${sub.name}`}
+                      className="rounded-lg p-1.5 text-muted transition-colors hover:bg-red-500/10 hover:text-red-600"
+                    >
+                      <Trash2 className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Tab 2: Upload Unit-wise Content & Videos */}
+      {activeTab === "upload" && (
+        <form
+          onSubmit={handleAddResource}
+          className="space-y-5 rounded-2xl border border-border bg-surface p-6"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-lg font-bold text-foreground">
+              Add Unit-wise PDF &amp; Video Links
+            </h2>
+            {subjects.length === 0 && (
+              <button
+                type="button"
+                onClick={() => setActiveTab("subjects")}
+                className="text-xs font-semibold text-primary underline"
+              >
+                + Add a Subject First
+              </button>
+            )}
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div>
+              <label
+                htmlFor="res-subject"
+                className="mb-1 block text-xs font-semibold uppercase text-muted"
+              >
+                Subject *
+              </label>
+              <select
+                id="res-subject"
+                required
+                value={selectedSubjectId || subjects[0]?.id || ""}
+                onChange={(e) => setSelectedSubjectId(e.target.value)}
+                className="h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground focus:border-primary focus:outline-none"
+              >
+                {subjects.length === 0 ? (
+                  <option value="">No subjects yet — add one first</option>
+                ) : (
+                  subjects.map((sub) => (
+                    <option key={sub.id} value={sub.id}>
+                      {sub.code} — {sub.name} (Sem {sub.semester})
+                    </option>
+                  ))
+                )}
+              </select>
+            </div>
+
+            <div>
+              <label
+                htmlFor="res-category"
+                className="mb-1 block text-xs font-semibold uppercase text-muted"
+              >
+                Category *
+              </label>
+              <select
+                id="res-category"
+                value={resCategory}
+                onChange={(e) =>
+                  setResCategory(e.target.value as ResourceCategory)
+                }
+                className="h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground focus:border-primary focus:outline-none"
+              >
+                {(Object.keys(CATEGORY_META) as ResourceCategory[]).map(
+                  (cat) => (
+                    <option key={cat} value={cat}>
+                      {CATEGORY_META[cat].shortLabel}
+                    </option>
+                  )
+                )}
+              </select>
+            </div>
+
+            <div>
+              <label
+                htmlFor="res-unit"
+                className="mb-1 block text-xs font-semibold uppercase text-muted"
+              >
+                Unit *
+              </label>
+              <select
+                id="res-unit"
+                value={resUnit}
+                onChange={(e) => setResUnit(e.target.value)}
+                className="h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground focus:border-primary focus:outline-none"
+              >
+                {UNIT_OPTIONS.map((unit) => (
+                  <option key={unit} value={unit}>
+                    {unit}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="sm:col-span-2">
+              <label
+                htmlFor="res-title"
+                className="mb-1 block text-xs font-semibold uppercase text-muted"
+              >
+                Resource Title *
+              </label>
+              <input
+                id="res-title"
+                type="text"
+                required
+                value={resTitle}
+                onChange={(e) => setResTitle(e.target.value)}
+                placeholder="e.g. DBMS Unit 1 Handwritten Notes — ER Model & Relational Algebra"
+                className="h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground focus:border-primary focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="res-subcat"
+                className="mb-1 block text-xs font-semibold uppercase text-muted"
+              >
+                Type / Tag (Optional)
+              </label>
+              <input
+                id="res-subcat"
+                type="text"
+                value={resSubCategory}
+                onChange={(e) => setResSubCategory(e.target.value)}
+                placeholder="Handwritten / Typed / Solved Paper"
+                className="h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground focus:border-primary focus:outline-none"
+              />
+            </div>
+
+            <div className="sm:col-span-2 lg:col-span-3">
+              <label
+                htmlFor="res-file-url"
+                className="mb-1 block text-xs font-semibold uppercase text-muted"
+              >
+                Google Drive PDF Link
+              </label>
+              <input
+                id="res-file-url"
+                type="url"
+                value={resFileUrl}
+                onChange={(e) => setResFileUrl(e.target.value)}
+                placeholder="https://drive.google.com/file/d/YOUR_FILE_ID/view"
+                className="h-10 w-full rounded-xl border border-border bg-background px-3 font-mono text-sm text-foreground focus:border-primary focus:outline-none"
+              />
+              {resFileUrl.trim() && (
+                <p
+                  className={cn(
+                    "mt-1 text-xs",
+                    driveCheck.isValid ? "text-primary" : "text-amber-600"
+                  )}
+                >
+                  {driveCheck.isValid
+                    ? `Valid Google Drive File ID detected: ${driveCheck.fileId}`
+                    : driveCheck.reason}
+                </p>
+              )}
+            </div>
+
+            <div>
+              <label
+                htmlFor="res-video-url"
+                className="mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase text-muted"
+              >
+                <Video className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                Unit YouTube Video Link
+              </label>
+              <input
+                id="res-video-url"
+                type="url"
+                value={resVideoUrl}
+                onChange={(e) => setResVideoUrl(e.target.value)}
+                placeholder="https://www.youtube.com/watch?v=..."
+                className="h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground focus:border-primary focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="res-sol-video-url"
+                className="mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase text-muted"
+              >
+                <Video className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                Solution Video Link (Optional)
+              </label>
+              <input
+                id="res-sol-video-url"
+                type="url"
+                value={resSolutionVideoUrl}
+                onChange={(e) => setResSolutionVideoUrl(e.target.value)}
+                placeholder="https://www.youtube.com/watch?v=..."
+                className="h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground focus:border-primary focus:outline-none"
+              />
+            </div>
+
+            <div className="flex items-end pb-2">
+              <label className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-foreground">
+                <input
+                  type="checkbox"
+                  checked={resFeatured}
+                  onChange={(e) => setResFeatured(e.target.checked)}
+                  className="h-4 w-4 accent-primary"
+                />
+                Feature on Homepage
+              </label>
+            </div>
+
+            <div className="sm:col-span-2 lg:col-span-3">
+              <label
+                htmlFor="res-desc"
+                className="mb-1 block text-xs font-semibold uppercase text-muted"
+              >
+                Description (Optional)
+              </label>
+              <textarea
+                id="res-desc"
+                rows={2}
+                value={resDescription}
+                onChange={(e) => setResDescription(e.target.value)}
+                placeholder="Topics covered in this unit..."
+                className="w-full rounded-xl border border-border bg-background p-3 text-sm text-foreground focus:border-primary focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            disabled={subjects.length === 0}
+            className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            Publish Unit Resource
+          </button>
+        </form>
+      )}
+
+      {/* Tab 3: Manage & Export */}
+      {activeTab === "manage" && (
+        <div className="space-y-5 rounded-2xl border border-border bg-surface p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="text-lg font-bold text-foreground">
+                Published Resources ({resources.length})
+              </h2>
+              <p className="text-xs text-muted">
+                Saved on backend (<code className="font-mono">data/db.json</code>
+                ). Export to backup or commit to{" "}
+                <code className="font-mono">src/data/resources.ts</code>.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={handleCopyExport}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface-elevated px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-secondary"
+              >
+                {copied ? (
+                  <Check className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                ) : (
+                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+                {copied ? "Copied TS Data" : "Copy TypeScript Data"}
+              </button>
+              <button
+                type="button"
+                onClick={handleDownloadJson}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-3.5 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary-hover"
+              >
+                <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                Download JSON
+              </button>
+            </div>
+          </div>
+
+          {resources.length === 0 ? (
+            <p className="text-sm text-muted">
+              No resources uploaded yet. Switch to &ldquo;Upload Unit-wise PDF &amp;
+              Videos&rdquo; to add content.
+            </p>
+          ) : (
+            <div className="space-y-2.5">
+              {resources.map((item) => (
+                <div
+                  key={item.id}
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface-elevated px-4 py-3"
+                >
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-bold text-foreground">
+                      {item.title}
+                    </p>
+                    <p className="text-xs text-muted">
+                      {item.subjectCode} &bull; {item.subject} &bull;{" "}
+                      {item.unit || "All Units"} &bull;{" "}
+                      {CATEGORY_META[item.category].shortLabel}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => void deleteCustomResource(item.id)}
+                    aria-label={`Delete ${item.title}`}
+                    className="rounded-lg p-1.5 text-muted transition-colors hover:bg-red-500/10 hover:text-red-600"
+                  >
+                    <Trash2 className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
