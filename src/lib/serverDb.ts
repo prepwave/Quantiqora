@@ -1,9 +1,20 @@
 import bundledDb from "../../data/db.json";
 import type { Resource, SubjectItem } from "@/data/resources";
 
+export interface ContactMessage {
+  id: string;
+  name: string;
+  email: string;
+  type: string;
+  subject: string;
+  message: string;
+  createdAt: string;
+}
+
 export interface ServerDatabase {
   subjects: SubjectItem[];
   resources: Resource[];
+  messages?: ContactMessage[];
 }
 
 const initialDb: ServerDatabase = {
@@ -13,12 +24,14 @@ const initialDb: ServerDatabase = {
   resources: Array.isArray(bundledDb.resources)
     ? (bundledDb.resources as Resource[])
     : [],
+  messages: [],
 };
 
 // In-memory store for edge/serverless runtimes where filesystem is read-only
 let memoryDb: ServerDatabase = {
   subjects: [...initialDb.subjects],
   resources: [...initialDb.resources],
+  messages: [],
 };
 
 export async function readServerDb(): Promise<ServerDatabase> {
@@ -35,6 +48,9 @@ export async function readServerDb(): Promise<ServerDatabase> {
       resources: Array.isArray(parsed.resources)
         ? parsed.resources
         : memoryDb.resources,
+      messages: Array.isArray(parsed.messages)
+        ? parsed.messages
+        : memoryDb.messages ?? [],
     };
   } catch {
     return memoryDb;

@@ -12,6 +12,7 @@ import {
   Loader2,
   LogIn,
   LogOut,
+  Mail,
   Plus,
   Shield,
   Trash2,
@@ -36,7 +37,17 @@ import {
 } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
-type AdminTab = "subjects" | "upload" | "manage";
+type AdminTab = "subjects" | "upload" | "manage" | "inbox";
+
+interface ContactMsg {
+  id: string;
+  name: string;
+  email: string;
+  type: string;
+  subject: string;
+  message: string;
+  createdAt: string;
+}
 
 export function AdminDashboard() {
   const [authChecked, setAuthChecked] = useState(false);
@@ -79,6 +90,7 @@ export function AdminDashboard() {
   const [resFeatured, setResFeatured] = useState(false);
 
   const [copied, setCopied] = useState(false);
+  const [inboxMessages, setInboxMessages] = useState<ContactMsg[]>([]);
 
   useEffect(() => {
     let active = true;
@@ -86,9 +98,18 @@ export function AdminDashboard() {
       .then((res) => res.json())
       .then((data: { authenticated?: boolean; email?: string | null }) => {
         if (!active) return;
-        setIsAuthenticated(Boolean(data.authenticated));
+        const authed = Boolean(data.authenticated);
+        setIsAuthenticated(authed);
         setAdminEmail(data.email ?? null);
         setAuthChecked(true);
+        if (authed) {
+          fetch("/api/contact", { cache: "no-store" })
+            .then((r) => (r.ok ? r.json() : null))
+            .then((m: { messages?: ContactMsg[] } | null) => {
+              if (active && m?.messages) setInboxMessages(m.messages);
+            })
+            .catch(() => {});
+        }
       })
       .catch(() => {
         if (!active) return;
@@ -441,6 +462,19 @@ export function AdminDashboard() {
         >
           <Download className="h-4 w-4" aria-hidden="true" />
           3. Manage &amp; Export ({resources.length})
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab("inbox")}
+          className={cn(
+            "inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors",
+            activeTab === "inbox"
+              ? "bg-primary text-primary-foreground"
+              : "border border-border bg-surface text-foreground hover:bg-secondary"
+          )}
+        >
+          <Mail className="h-4 w-4" aria-hidden="true" />
+          4. Inbox Messages ({inboxMessages.length})
         </button>
       </div>
 
@@ -932,6 +966,54 @@ export function AdminDashboard() {
                   >
                     <Trash2 className="h-4 w-4" aria-hidden="true" />
                   </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Tab 4: Inbox Messages */}
+      {activeTab === "inbox" && (
+        <div className="space-y-4 rounded-2xl border border-border bg-surface p-6">
+          <div>
+            <h2 className="text-lg font-bold text-foreground">
+              Contact &amp; Resource Submissions ({inboxMessages.length})
+            </h2>
+            <p className="text-xs text-muted">
+              Messages submitted via /contact. Add{" "}
+              <code className="font-mono">WEB3FORMS_ACCESS_KEY</code> or{" "}
+              <code className="font-mono">RESEND_API_KEY</code> in Cloudflare
+              Worker Variables to also forward every submission directly to your
+              Gmail inbox.
+            </p>
+          </div>
+          {inboxMessages.length === 0 ? (
+            <p className="text-sm text-muted">No contact messages yet.</p>
+          ) : (
+            <div className="space-y-3">
+              {inboxMessages.map((msg) => (
+                <div
+                  key={msg.id}
+                  className="rounded-xl border border-border bg-surface-elevated p-4"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-sm font-bold text-foreground">
+                      {msg.name}{" "}
+                      <span className="font-normal text-muted">
+                        ({msg.email})
+                      </span>
+                    </p>
+                    <span className="rounded-md bg-secondary px-2 py-0.5 text-xs font-semibold text-secondary-foreground">
+                      {msg.type}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-xs font-semibold text-primary">
+                    {msg.subject}
+                  </p>
+                  <p className="mt-2 whitespace-pre-wrap text-sm text-muted">
+                    {msg.message}
+                  </p>
                 </div>
               ))}
             </div>
