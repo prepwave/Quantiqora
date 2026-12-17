@@ -89,6 +89,9 @@ export async function POST(request: Request) {
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
+          Origin: "https://quantiqora.push9338.workers.dev",
+          Referer: "https://quantiqora.push9338.workers.dev/contact",
+          "User-Agent": "Mozilla/5.0",
         },
         body: JSON.stringify({
           access_key: process.env.WEB3FORMS_ACCESS_KEY,
