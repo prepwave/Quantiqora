@@ -1,4 +1,4 @@
-import { BookMarked, Calendar, FileText, Layers } from "lucide-react";
+import { BookMarked, FileText, Layers } from "lucide-react";
 import { CATEGORY_META, type Resource } from "@/data/resources";
 import { PDFActionButtons } from "./PDFActionButtons";
 
@@ -23,11 +23,8 @@ export function ResourceCard({ resource }: ResourceCardProps) {
               </span>
             )}
           </div>
-          <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-primary">
-            <span>{resource.subjectCode}</span>
-            <span className="rounded bg-primary/10 px-1.5 py-0.5 text-[11px] font-bold text-primary">
-              {resource.year}
-            </span>
+          <span className="font-mono text-xs font-semibold text-primary">
+            {resource.subjectCode}
           </span>
         </div>
 
@@ -48,11 +45,6 @@ export function ResourceCard({ resource }: ResourceCardProps) {
             <Layers className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
             <dt className="sr-only">Semester</dt>
             <dd>Sem {resource.semester}</dd>
-          </div>
-          <div className="inline-flex items-center gap-1">
-            <Calendar className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-            <dt className="sr-only">Year</dt>
-            <dd>{resource.year}</dd>
           </div>
           {resource.unit && (
             <div className="inline-flex items-center gap-1">

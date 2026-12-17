@@ -53,7 +53,6 @@ function ResourceExplorerInner({
     return {
       semester:
         semParam && !Number.isNaN(Number(semParam)) ? Number(semParam) : "all",
-      year: "all",
       branch: "all",
       subject: subParam ?? "all",
       category: catParam ?? defaultCategory,
@@ -81,12 +80,6 @@ function ResourceExplorerInner({
     });
   }, [filters.branch, filters.category, filters.semester, resources]);
 
-  const availableYears = useMemo(() => {
-    return Array.from(new Set(categoryPool.map((r) => r.year))).sort(
-      (a, b) => b - a
-    );
-  }, [categoryPool]);
-
   const availableSubjects = useMemo(() => {
     return Array.from(new Set(categoryPool.map((r) => r.subject))).sort();
   }, [categoryPool]);
@@ -103,15 +96,13 @@ function ResourceExplorerInner({
 
   const filteredResources = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
+    const tokens = normalizedQuery.split(/\s+/).filter(Boolean);
 
     return resources.filter((item) => {
       if (filters.category !== "all" && item.category !== filters.category) {
         return false;
       }
       if (filters.semester !== "all" && item.semester !== filters.semester) {
-        return false;
-      }
-      if (filters.year !== "all" && item.year !== filters.year) {
         return false;
       }
       if (
@@ -132,14 +123,23 @@ function ResourceExplorerInner({
         return false;
       }
 
-      if (normalizedQuery) {
+      if (tokens.length > 0) {
+        const yearLabel =
+          item.semester <= 2
+            ? "1st year"
+            : item.semester <= 4
+              ? "2nd year"
+              : item.semester <= 6
+                ? "3rd year"
+                : "4th year";
+
         const haystack = [
           item.title,
           item.subject,
           item.subjectCode,
           item.description,
           item.unit ?? "",
-          String(item.year),
+          yearLabel,
           `sem ${item.semester}`,
           `semester ${item.semester}`,
           item.branch,
@@ -149,7 +149,17 @@ function ResourceExplorerInner({
           .join(" ")
           .toLowerCase();
 
-        if (!haystack.includes(normalizedQuery)) {
+        const compactHaystack = haystack.replace(/[^a-z0-9]/g, "");
+
+        const matchesAll = tokens.every((token) => {
+          const compactToken = token.replace(/[^a-z0-9]/g, "");
+          return (
+            haystack.includes(token) ||
+            (compactToken.length > 0 && compactHaystack.includes(compactToken))
+          );
+        });
+
+        if (!matchesAll) {
           return false;
         }
       }
@@ -168,7 +178,6 @@ function ResourceExplorerInner({
   const updateFilters = (next: Partial<FilterState>) => {
     setFilters((prev) => {
       const merged = { ...prev, ...next };
-      // Reset subject when category, semester, or branch changes to avoid empty dead-ends
       if (
         next.category !== undefined ||
         next.semester !== undefined ||
@@ -185,7 +194,6 @@ function ResourceExplorerInner({
     setQuery("");
     setFilters({
       semester: "all",
-      year: "all",
       branch: "all",
       subject: "all",
       category: defaultCategory,
@@ -196,7 +204,6 @@ function ResourceExplorerInner({
 
   return (
     <div className="space-y-6">
-      {/* Mode Switcher */}
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
@@ -249,7 +256,6 @@ function ResourceExplorerInner({
               filters={filters}
               onChange={updateFilters}
               onReset={resetAll}
-              availableYears={availableYears}
               availableSubjects={availableSubjects}
               availableSubCategories={availableSubCategories}
               hideCategoryFilter={hideCategoryFilter}
@@ -266,7 +272,6 @@ function ResourceExplorerInner({
                 </p>
                 {(query ||
                   filters.semester !== "all" ||
-                  filters.year !== "all" ||
                   filters.branch !== "all" ||
                   filters.subject !== "all" ||
                   filters.subCategory !== "all") && (

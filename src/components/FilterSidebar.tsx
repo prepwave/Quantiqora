@@ -9,7 +9,6 @@ import {
 
 export interface FilterState {
   semester: number | "all";
-  year: number | "all";
   branch: string;
   subject: string;
   category: ResourceCategory | "all";
@@ -20,7 +19,6 @@ interface FilterSidebarProps {
   filters: FilterState;
   onChange: (next: Partial<FilterState>) => void;
   onReset: () => void;
-  availableYears: number[];
   availableSubjects: string[];
   availableSubCategories?: string[];
   hideCategoryFilter?: boolean;
@@ -30,14 +28,12 @@ export function FilterSidebar({
   filters,
   onChange,
   onReset,
-  availableYears,
   availableSubjects,
   availableSubCategories = [],
   hideCategoryFilter = false,
 }: FilterSidebarProps) {
   const hasActiveFilters =
     filters.semester !== "all" ||
-    filters.year !== "all" ||
     filters.branch !== "all" ||
     filters.subject !== "all" ||
     (!hideCategoryFilter && filters.category !== "all") ||
@@ -138,32 +134,6 @@ export function FilterSidebar({
             {BRANCHES.map((branch) => (
               <option key={branch} value={branch}>
                 {branch}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div>
-          <label
-            htmlFor="filter-year"
-            className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted"
-          >
-            Academic Year
-          </label>
-          <select
-            id="filter-year"
-            value={filters.year}
-            onChange={(e) =>
-              onChange({
-                year: e.target.value === "all" ? "all" : Number(e.target.value),
-              })
-            }
-            className="h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground focus:border-primary focus:outline-none"
-          >
-            <option value="all">All Years</option>
-            {availableYears.map((yr) => (
-              <option key={yr} value={yr}>
-                {yr}
               </option>
             ))}
           </select>
