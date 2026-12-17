@@ -62,11 +62,24 @@ function ResourceExplorerInner({
   });
 
   const categoryPool = useMemo(() => {
-    if (hideCategoryFilter && defaultCategory !== "all") {
-      return resources.filter((r) => r.category === defaultCategory);
-    }
-    return resources;
-  }, [defaultCategory, hideCategoryFilter, resources]);
+    return resources.filter((item) => {
+      if (filters.category !== "all" && item.category !== filters.category) {
+        return false;
+      }
+      if (filters.semester !== "all" && item.semester !== filters.semester) {
+        return false;
+      }
+      if (
+        filters.branch !== "all" &&
+        item.branch !== filters.branch &&
+        item.branch !== "All Branches" &&
+        !(filters.branch === "IT" && item.branch === "CSE")
+      ) {
+        return false;
+      }
+      return true;
+    });
+  }, [filters.branch, filters.category, filters.semester, resources]);
 
   const availableYears = useMemo(() => {
     return Array.from(new Set(categoryPool.map((r) => r.year))).sort(
@@ -153,7 +166,18 @@ function ResourceExplorerInner({
   );
 
   const updateFilters = (next: Partial<FilterState>) => {
-    setFilters((prev) => ({ ...prev, ...next }));
+    setFilters((prev) => {
+      const merged = { ...prev, ...next };
+      // Reset subject when category, semester, or branch changes to avoid empty dead-ends
+      if (
+        next.category !== undefined ||
+        next.semester !== undefined ||
+        next.branch !== undefined
+      ) {
+        merged.subject = "all";
+      }
+      return merged;
+    });
     setCurrentPage(1);
   };
 
