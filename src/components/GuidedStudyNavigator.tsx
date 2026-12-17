@@ -363,37 +363,50 @@ export function GuidedStudyNavigator({
               No subjects found for this combination yet.
             </p>
           ) : (
-            <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-              {subjectList.map((sub) => (
-                <button
-                  key={sub.name}
-                  type="button"
-                  onClick={() => setSelectedSubject(sub.name)}
-                  className="group flex flex-col justify-between rounded-xl border border-border bg-surface-elevated p-4 text-left transition-all hover:border-primary/50 hover:bg-secondary/40"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-bold text-primary">
-                        {sub.code}
-                      </span>
-                      <span className="rounded-md bg-surface px-2 py-0.5 text-[11px] font-medium text-muted">
-                        Sem {sub.semester}
-                      </span>
-                    </div>
-                    <h4 className="mt-1.5 text-sm font-bold text-foreground group-hover:text-primary">
-                      {sub.name}
+            <div className="space-y-6">
+              {selectedYear.semesters.map((sem) => {
+                const semSubjects = subjectList.filter((s) => s.semester === sem);
+                if (semSubjects.length === 0) return null;
+                return (
+                  <div key={sem} className="space-y-3">
+                    <h4 className="inline-flex items-center gap-2 rounded-lg bg-secondary px-3 py-1 text-xs font-bold uppercase tracking-wider text-secondary-foreground">
+                      Semester {sem} ({semSubjects.length} subjects)
                     </h4>
+                    <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+                      {semSubjects.map((sub) => (
+                        <button
+                          key={sub.name}
+                          type="button"
+                          onClick={() => setSelectedSubject(sub.name)}
+                          className="group flex flex-col justify-between rounded-xl border border-border bg-surface-elevated p-4 text-left transition-all hover:border-primary/50 hover:bg-secondary/40"
+                        >
+                          <div>
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="font-mono text-xs font-bold text-primary">
+                                {sub.code}
+                              </span>
+                              <span className="rounded-md bg-surface px-2 py-0.5 text-[11px] font-medium text-muted">
+                                Sem {sub.semester}
+                              </span>
+                            </div>
+                            <h5 className="mt-1.5 text-sm font-bold text-foreground group-hover:text-primary">
+                              {sub.name}
+                            </h5>
+                          </div>
+                          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-2.5">
+                            <span className="text-xs font-semibold text-muted">
+                              {sub.count} {sub.count === 1 ? "file" : "files"}
+                            </span>
+                            <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary">
+                              Open <ChevronRight className="h-3.5 w-3.5" />
+                            </span>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-2.5">
-                    <span className="text-xs font-semibold text-muted">
-                      {sub.count} {sub.count === 1 ? "file" : "files"}
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary">
-                      Open <ChevronRight className="h-3.5 w-3.5" />
-                    </span>
-                  </div>
-                </button>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>
