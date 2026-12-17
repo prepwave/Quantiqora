@@ -173,15 +173,24 @@
     },
     {
       "id": "sub-20",
-      "name": "Digital Electronics",
+      "name": "Analog Electronics Circuits",
       "code": "BEC101",
       "course": "B.Tech",
-      "branch": "All Branches",
-      "semester": 2,
-      "year": 2023
+      "branch": "ECE",
+      "semester": 3,
+      "year": 2018
     },
     {
       "id": "sub-21",
+      "name": "Digital Electronics",
+      "code": "BEC101",
+      "course": "B.Tech",
+      "branch": "ECE",
+      "semester": 3,
+      "year": 2023
+    },
+    {
+      "id": "sub-22",
       "name": "Electronic Devices",
       "code": "AKTU",
       "course": "B.Tech",
@@ -190,7 +199,7 @@
       "year": 2023
     },
     {
-      "id": "sub-22",
+      "id": "sub-23",
       "name": "Digital System Design",
       "code": "AKTU",
       "course": "B.Tech",
@@ -199,7 +208,7 @@
       "year": 2023
     },
     {
-      "id": "sub-23",
+      "id": "sub-24",
       "name": "Network Analysis and Synthesis",
       "code": "AKTU",
       "course": "B.Tech",
@@ -208,7 +217,7 @@
       "year": 2023
     },
     {
-      "id": "sub-24",
+      "id": "sub-25",
       "name": "Communication Engineering 18 19",
       "code": "AKTU",
       "course": "B.Tech",
@@ -217,7 +226,7 @@
       "year": 2018
     },
     {
-      "id": "sub-25",
+      "id": "sub-26",
       "name": "Signal System",
       "code": "AKTU",
       "course": "B.Tech",
@@ -226,7 +235,7 @@
       "year": 2024
     },
     {
-      "id": "sub-26",
+      "id": "sub-27",
       "name": "Analog Circuits",
       "code": "AKTU",
       "course": "B.Tech",
@@ -235,7 +244,7 @@
       "year": 2023
     },
     {
-      "id": "sub-27",
+      "id": "sub-28",
       "name": "Universal Human Values",
       "code": "AKTU",
       "course": "B.Tech",
@@ -244,7 +253,7 @@
       "year": 2024
     },
     {
-      "id": "sub-28",
+      "id": "sub-29",
       "name": "Fluid Mechanics & Fluid Machines",
       "code": "AKTU",
       "course": "B.Tech",
@@ -253,7 +262,7 @@
       "year": 2022
     },
     {
-      "id": "sub-29",
+      "id": "sub-30",
       "name": "Thermodynamics",
       "code": "AKTU",
       "course": "B.Tech",
@@ -262,8 +271,8 @@
       "year": 2022
     },
     {
-      "id": "sub-30",
-      "name": "Fundamentals of Mechanical Engineering",
+      "id": "sub-31",
+      "name": "Manufacturing Processes",
       "code": "AKTU",
       "course": "B.Tech",
       "branch": "ME",
@@ -271,7 +280,16 @@
       "year": 2022
     },
     {
-      "id": "sub-31",
+      "id": "sub-32",
+      "name": "Materials Engineering",
+      "code": "AKTU",
+      "course": "B.Tech",
+      "branch": "ME",
+      "semester": 3,
+      "year": 2022
+    },
+    {
+      "id": "sub-33",
       "name": "Applied Thermodynamics",
       "code": "AKTU",
       "course": "B.Tech",
@@ -280,7 +298,7 @@
       "year": 2019
     },
     {
-      "id": "sub-32",
+      "id": "sub-34",
       "name": "MATH 1",
       "code": "AKTU",
       "course": "B.Tech",
@@ -289,7 +307,7 @@
       "year": 2025
     },
     {
-      "id": "sub-33",
+      "id": "sub-35",
       "name": "Engineering Mechanics",
       "code": "AKTU",
       "course": "B.Tech",
@@ -298,7 +316,7 @@
       "year": 2021
     },
     {
-      "id": "sub-34",
+      "id": "sub-36",
       "name": "Fluid Mechanics",
       "code": "AKTU",
       "course": "B.Tech",
@@ -307,7 +325,7 @@
       "year": 2022
     },
     {
-      "id": "sub-35",
+      "id": "sub-37",
       "name": "Surveying and Geomatics",
       "code": "AKTU",
       "course": "B.Tech",
@@ -316,7 +334,7 @@
       "year": 2019
     },
     {
-      "id": "sub-36",
+      "id": "sub-38",
       "name": "MATH 3",
       "code": "AKTU",
       "course": "B.Tech",
@@ -325,7 +343,7 @@
       "year": 2019
     },
     {
-      "id": "sub-37",
+      "id": "sub-39",
       "name": "Hydraulic Engineering and Machines",
       "code": "AKTU",
       "course": "B.Tech",
@@ -334,7 +352,7 @@
       "year": 2020
     },
     {
-      "id": "sub-38",
+      "id": "sub-40",
       "name": "Materials Testing & Construction Practices",
       "code": "AKTU",
       "course": "B.Tech",
@@ -343,7 +361,7 @@
       "year": 2019
     },
     {
-      "id": "sub-39",
+      "id": "sub-41",
       "name": "Introduction to Solid Mechanics",
       "code": "AKTU",
       "course": "B.Tech",
@@ -352,7 +370,7 @@
       "year": 2019
     },
     {
-      "id": "sub-40",
+      "id": "sub-42",
       "name": "OOP",
       "code": "AKTU",
       "course": "B.Tech",
@@ -361,7 +379,7 @@
       "year": 2023
     },
     {
-      "id": "sub-41",
+      "id": "sub-43",
       "name": "Operating Systems",
       "code": "BCS401",
       "course": "B.Tech",
@@ -370,7 +388,7 @@
       "year": 2023
     },
     {
-      "id": "sub-42",
+      "id": "sub-44",
       "name": "Theory of Automata & Formal Languages",
       "code": "AKTU",
       "course": "B.Tech",
@@ -379,7 +397,7 @@
       "year": 2023
     },
     {
-      "id": "sub-43",
+      "id": "sub-45",
       "name": "Electromagnetic Field Theory",
       "code": "AKTU",
       "course": "B.Tech",
@@ -388,7 +406,7 @@
       "year": 2022
     },
     {
-      "id": "sub-44",
+      "id": "sub-46",
       "name": "Basic Signals & Systems",
       "code": "AKTU",
       "course": "B.Tech",
@@ -397,7 +415,7 @@
       "year": 2023
     },
     {
-      "id": "sub-45",
+      "id": "sub-47",
       "name": "Electrical Machines I",
       "code": "BEE101",
       "course": "B.Tech",
@@ -406,7 +424,7 @@
       "year": 2019
     },
     {
-      "id": "sub-46",
+      "id": "sub-48",
       "name": "Environment & Ecology",
       "code": "AKTU",
       "course": "B.Tech",
@@ -415,7 +433,7 @@
       "year": 2025
     },
     {
-      "id": "sub-47",
+      "id": "sub-49",
       "name": "ELCTRICAL",
       "code": "AKTU",
       "course": "B.Tech",
@@ -424,7 +442,7 @@
       "year": 2025
     },
     {
-      "id": "sub-48",
+      "id": "sub-50",
       "name": "Soft Skills",
       "code": "AKTU",
       "course": "B.Tech",
@@ -433,7 +451,7 @@
       "year": 2025
     },
     {
-      "id": "sub-49",
+      "id": "sub-51",
       "name": "Engineering Physics",
       "code": "AKTU",
       "course": "B.Tech",
@@ -442,7 +460,7 @@
       "year": 2025
     },
     {
-      "id": "sub-50",
+      "id": "sub-52",
       "name": "Electric and Hybrid Vehicles",
       "code": "BOE301",
       "course": "B.Tech",
@@ -451,7 +469,7 @@
       "year": 2025
     },
     {
-      "id": "sub-51",
+      "id": "sub-53",
       "name": "Automation and Robotics",
       "code": "BOE302",
       "course": "B.Tech",
@@ -460,7 +478,7 @@
       "year": 2025
     },
     {
-      "id": "sub-52",
+      "id": "sub-54",
       "name": "Material Science",
       "code": "BOE303",
       "course": "B.Tech",
@@ -469,7 +487,7 @@
       "year": 2025
     },
     {
-      "id": "sub-53",
+      "id": "sub-55",
       "name": "Energy Science Engineering",
       "code": "BOE304",
       "course": "B.Tech",
@@ -478,7 +496,7 @@
       "year": 2025
     },
     {
-      "id": "sub-54",
+      "id": "sub-56",
       "name": "Sensor Instrumentation",
       "code": "BOE305",
       "course": "B.Tech",
@@ -487,7 +505,7 @@
       "year": 2025
     },
     {
-      "id": "sub-55",
+      "id": "sub-57",
       "name": "Basics Data Structure Algorithms",
       "code": "BOE306",
       "course": "B.Tech",
@@ -496,7 +514,7 @@
       "year": 2025
     },
     {
-      "id": "sub-56",
+      "id": "sub-58",
       "name": "Basics of Database Management Systems",
       "code": "BOE307",
       "course": "B.Tech",
@@ -505,16 +523,16 @@
       "year": 2025
     },
     {
-      "id": "sub-57",
+      "id": "sub-59",
       "name": "Analog Electronics Circuits",
       "code": "BOE308",
       "course": "B.Tech",
-      "branch": "All Branches",
+      "branch": "ECE",
       "semester": 3,
       "year": 2025
     },
     {
-      "id": "sub-58",
+      "id": "sub-60",
       "name": "Electronics Engineering",
       "code": "BOE309",
       "course": "B.Tech",
@@ -523,16 +541,16 @@
       "year": 2025
     },
     {
-      "id": "sub-59",
+      "id": "sub-61",
       "name": "Digital Electronics",
       "code": "BOE310",
       "course": "B.Tech",
-      "branch": "All Branches",
+      "branch": "ECE",
       "semester": 3,
       "year": 2025
     },
     {
-      "id": "sub-60",
+      "id": "sub-62",
       "name": "Polymer Science and Technology",
       "code": "BOE311",
       "course": "B.Tech",
@@ -541,7 +559,7 @@
       "year": 2025
     },
     {
-      "id": "sub-61",
+      "id": "sub-63",
       "name": "Laser System and Applications",
       "code": "BOE312",
       "course": "B.Tech",
@@ -550,7 +568,7 @@
       "year": 2025
     },
     {
-      "id": "sub-62",
+      "id": "sub-64",
       "name": "Food Science and Nutrition",
       "code": "BOE313",
       "course": "B.Tech",
@@ -559,7 +577,7 @@
       "year": 2025
     },
     {
-      "id": "sub-63",
+      "id": "sub-65",
       "name": "Building Science and Engineering",
       "code": "BOE314",
       "course": "B.Tech",
@@ -568,7 +586,7 @@
       "year": 2025
     },
     {
-      "id": "sub-64",
+      "id": "sub-66",
       "name": "MATH 2",
       "code": "AKTU",
       "course": "B.Tech",
@@ -577,7 +595,7 @@
       "year": 2025
     },
     {
-      "id": "sub-65",
+      "id": "sub-67",
       "name": "Fundamentals of Electronics Engineering",
       "code": "AKTU",
       "course": "B.Tech",
@@ -586,7 +604,7 @@
       "year": 2025
     },
     {
-      "id": "sub-66",
+      "id": "sub-68",
       "name": "Programming for Problem Solving",
       "code": "AKTU",
       "course": "B.Tech",
@@ -595,7 +613,7 @@
       "year": 2025
     },
     {
-      "id": "sub-67",
+      "id": "sub-69",
       "name": "Engineering Chemistry",
       "code": "AKTU",
       "course": "B.Tech",
@@ -604,7 +622,16 @@
       "year": 2025
     },
     {
-      "id": "sub-68",
+      "id": "sub-70",
+      "name": "Fundamentals of Mechanical Engineering",
+      "code": "AKTU",
+      "course": "B.Tech",
+      "branch": "ME",
+      "semester": 2,
+      "year": 2025
+    },
+    {
+      "id": "sub-71",
       "name": "Download BIOTECHNOLOGY",
       "code": "AKTU",
       "course": "B.Tech",
@@ -613,7 +640,7 @@
       "year": 2025
     },
     {
-      "id": "sub-69",
+      "id": "sub-72",
       "name": "Soft Skills",
       "code": "BAS105",
       "course": "B.Tech",
@@ -622,7 +649,7 @@
       "year": 2025
     },
     {
-      "id": "sub-70",
+      "id": "sub-73",
       "name": "Engineering Mathematics-I",
       "code": "AKTU",
       "course": "B.Tech",
@@ -631,7 +658,7 @@
       "year": 2025
     },
     {
-      "id": "sub-71",
+      "id": "sub-74",
       "name": "Engineering Mathematics-II",
       "code": "AKTU",
       "course": "B.Tech",
@@ -640,7 +667,7 @@
       "year": 2025
     },
     {
-      "id": "sub-72",
+      "id": "sub-75",
       "name": "Data Warehousing & Data Mining",
       "code": "BCS058",
       "course": "B.Tech",
@@ -649,7 +676,7 @@
       "year": 2025
     },
     {
-      "id": "sub-73",
+      "id": "sub-76",
       "name": "Mechanical Vibrations",
       "code": "AKTU",
       "course": "B.Tech",
@@ -658,7 +685,7 @@
       "year": 2025
     },
     {
-      "id": "sub-74",
+      "id": "sub-77",
       "name": "Mathematical Foundation AI ML and Data Science",
       "code": "AKTU",
       "course": "B.Tech",
@@ -667,7 +694,7 @@
       "year": 2025
     },
     {
-      "id": "sub-75",
+      "id": "sub-78",
       "name": "Image Processing",
       "code": "BCS057",
       "course": "B.Tech",
@@ -676,7 +703,7 @@
       "year": 2025
     },
     {
-      "id": "sub-76",
+      "id": "sub-79",
       "name": "Sensors and Transducers",
       "code": "AKTU",
       "course": "B.Tech",
@@ -685,7 +712,7 @@
       "year": 2025
     },
     {
-      "id": "sub-77",
+      "id": "sub-80",
       "name": "Industrial Automation and Control",
       "code": "AKTU",
       "course": "B.Tech",
@@ -694,7 +721,7 @@
       "year": 2025
     },
     {
-      "id": "sub-78",
+      "id": "sub-81",
       "name": "Robotics",
       "code": "AKTU",
       "course": "B.Tech",
@@ -703,7 +730,7 @@
       "year": 2025
     },
     {
-      "id": "sub-79",
+      "id": "sub-82",
       "name": "Structural Analysis",
       "code": "AKTU",
       "course": "B.Tech",
@@ -712,7 +739,7 @@
       "year": 2025
     },
     {
-      "id": "sub-80",
+      "id": "sub-83",
       "name": "Modern Construction Materials",
       "code": "AKTU",
       "course": "B.Tech",
@@ -721,7 +748,7 @@
       "year": 2025
     },
     {
-      "id": "sub-81",
+      "id": "sub-84",
       "name": "Geotechnical Engineering",
       "code": "AKTU",
       "course": "B.Tech",
@@ -730,7 +757,7 @@
       "year": 2025
     },
     {
-      "id": "sub-82",
+      "id": "sub-85",
       "name": "Engineering Geology",
       "code": "AKTU",
       "course": "B.Tech",
@@ -739,7 +766,7 @@
       "year": 2025
     },
     {
-      "id": "sub-83",
+      "id": "sub-86",
       "name": "Optimization Techniques",
       "code": "AKTU",
       "course": "B.Tech",
@@ -748,7 +775,7 @@
       "year": 2025
     },
     {
-      "id": "sub-84",
+      "id": "sub-87",
       "name": "Concrete Technology",
       "code": "AKTU",
       "course": "B.Tech",
@@ -757,7 +784,7 @@
       "year": 2025
     },
     {
-      "id": "sub-85",
+      "id": "sub-88",
       "name": "Neural Networks & Fuzzy System",
       "code": "AKTU",
       "course": "B.Tech",
@@ -766,7 +793,7 @@
       "year": 2025
     },
     {
-      "id": "sub-86",
+      "id": "sub-89",
       "name": "Control System",
       "code": "AKTU",
       "course": "B.Tech",
@@ -775,7 +802,7 @@
       "year": 2025
     },
     {
-      "id": "sub-87",
+      "id": "sub-90",
       "name": "Electrical Standards and Engg Practices",
       "code": "AKTU",
       "course": "B.Tech",
@@ -784,7 +811,7 @@
       "year": 2025
     },
     {
-      "id": "sub-88",
+      "id": "sub-91",
       "name": "Electrical Machines 2",
       "code": "AKTU",
       "course": "B.Tech",
@@ -793,7 +820,7 @@
       "year": 2025
     },
     {
-      "id": "sub-89",
+      "id": "sub-92",
       "name": "Open Channel Flow",
       "code": "AKTU",
       "course": "B.Tech",
@@ -802,7 +829,7 @@
       "year": 2025
     },
     {
-      "id": "sub-90",
+      "id": "sub-93",
       "name": "Engineering Hydrology",
       "code": "AKTU",
       "course": "B.Tech",
@@ -811,7 +838,7 @@
       "year": 2025
     },
     {
-      "id": "sub-91",
+      "id": "sub-94",
       "name": "Analog & Digital Communication",
       "code": "AKTU",
       "course": "B.Tech",
@@ -820,7 +847,7 @@
       "year": 2025
     },
     {
-      "id": "sub-92",
+      "id": "sub-95",
       "name": "7th Semester CSE",
       "code": "AKTU",
       "course": "B.Tech",
@@ -829,7 +856,7 @@
       "year": 2025
     },
     {
-      "id": "sub-93",
+      "id": "sub-96",
       "name": "Digital Signal Processing",
       "code": "AKTU",
       "course": "B.Tech",
@@ -838,7 +865,7 @@
       "year": 2025
     },
     {
-      "id": "sub-94",
+      "id": "sub-97",
       "name": "Data Analytics",
       "code": "BIT601",
       "course": "B.Tech",
@@ -847,7 +874,7 @@
       "year": 2025
     },
     {
-      "id": "sub-95",
+      "id": "sub-98",
       "name": "Microprocessor & Microcontroller",
       "code": "AKTU",
       "course": "B.Tech",
@@ -856,7 +883,7 @@
       "year": 2025
     },
     {
-      "id": "sub-96",
+      "id": "sub-99",
       "name": "Web Technology",
       "code": "BCS502",
       "course": "B.Tech",
@@ -865,7 +892,7 @@
       "year": 2025
     },
     {
-      "id": "sub-97",
+      "id": "sub-100",
       "name": "Power System 1",
       "code": "AKTU",
       "course": "B.Tech",
@@ -874,7 +901,7 @@
       "year": 2025
     },
     {
-      "id": "sub-98",
+      "id": "sub-101",
       "name": "IOT",
       "code": "AKTU",
       "course": "B.Tech",
@@ -883,7 +910,7 @@
       "year": 2025
     },
     {
-      "id": "sub-99",
+      "id": "sub-102",
       "name": "Bio medical Signal Processing",
       "code": "AKTU",
       "course": "B.Tech",
@@ -892,7 +919,7 @@
       "year": 2025
     },
     {
-      "id": "sub-100",
+      "id": "sub-103",
       "name": "CMOS",
       "code": "AKTU",
       "course": "B.Tech",
@@ -901,7 +928,7 @@
       "year": 2025
     },
     {
-      "id": "sub-101",
+      "id": "sub-104",
       "name": "Integrated Circuit",
       "code": "AKTU",
       "course": "B.Tech",
@@ -910,7 +937,7 @@
       "year": 2025
     },
     {
-      "id": "sub-102",
+      "id": "sub-105",
       "name": "Intelligent System",
       "code": "AKTU",
       "course": "B.Tech",
@@ -919,7 +946,7 @@
       "year": 2025
     },
     {
-      "id": "sub-103",
+      "id": "sub-106",
       "name": "Optical Communication",
       "code": "AKTU",
       "course": "B.Tech",
@@ -928,7 +955,7 @@
       "year": 2025
     },
     {
-      "id": "sub-104",
+      "id": "sub-107",
       "name": "VLSI",
       "code": "AKTU",
       "course": "B.Tech",
@@ -937,7 +964,7 @@
       "year": 2025
     },
     {
-      "id": "sub-105",
+      "id": "sub-108",
       "name": "Bio Medical Sensors",
       "code": "AKTU",
       "course": "B.Tech",
@@ -946,7 +973,7 @@
       "year": 2025
     },
     {
-      "id": "sub-106",
+      "id": "sub-109",
       "name": "Design and Analysis of Algorithm",
       "code": "BCS503",
       "course": "B.Tech",
@@ -955,7 +982,7 @@
       "year": 2025
     },
     {
-      "id": "sub-107",
+      "id": "sub-110",
       "name": "Object Oriented System Design",
       "code": "BCS054",
       "course": "B.Tech",
@@ -964,7 +991,7 @@
       "year": 2025
     },
     {
-      "id": "sub-108",
+      "id": "sub-111",
       "name": "Database Management System",
       "code": "BCS501",
       "course": "B.Tech",
@@ -973,35 +1000,8 @@
       "year": 2025
     },
     {
-      "id": "sub-109",
-      "name": "Machine Learning Techniques",
-      "code": "AKTU",
-      "course": "B.Tech",
-      "branch": "CSE",
-      "semester": 5,
-      "year": 2025
-    },
-    {
-      "id": "sub-110",
-      "name": "Artificial Intelligence",
-      "code": "AKTU",
-      "course": "B.Tech",
-      "branch": "CSE",
-      "semester": 5,
-      "year": 2025
-    },
-    {
-      "id": "sub-111",
-      "name": "ENGINEERING MECHANICS",
-      "code": "AKTU",
-      "course": "B.Tech",
-      "branch": "CE",
-      "semester": 3,
-      "year": 2025
-    },
-    {
       "id": "sub-112",
-      "name": "Cloud Computing",
+      "name": "Machine Learning Techniques",
       "code": "AKTU",
       "course": "B.Tech",
       "branch": "CSE",
@@ -1010,6 +1010,33 @@
     },
     {
       "id": "sub-113",
+      "name": "Artificial Intelligence",
+      "code": "AKTU",
+      "course": "B.Tech",
+      "branch": "CSE",
+      "semester": 5,
+      "year": 2025
+    },
+    {
+      "id": "sub-114",
+      "name": "ENGINEERING MECHANICS",
+      "code": "AKTU",
+      "course": "B.Tech",
+      "branch": "CE",
+      "semester": 3,
+      "year": 2025
+    },
+    {
+      "id": "sub-115",
+      "name": "Cloud Computing",
+      "code": "AKTU",
+      "course": "B.Tech",
+      "branch": "CSE",
+      "semester": 5,
+      "year": 2025
+    },
+    {
+      "id": "sub-116",
       "name": "COI",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1018,7 +1045,7 @@
       "year": 2025
     },
     {
-      "id": "sub-114",
+      "id": "sub-117",
       "name": "SURVEYING AND GEOMATICS",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1027,7 +1054,7 @@
       "year": 2025
     },
     {
-      "id": "sub-115",
+      "id": "sub-118",
       "name": "Statistical Computing",
       "code": "BCS051",
       "course": "B.Tech",
@@ -1036,7 +1063,7 @@
       "year": 2025
     },
     {
-      "id": "sub-116",
+      "id": "sub-119",
       "name": "HYDRAULIC ENGINEERING AND MACHINES",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1045,7 +1072,7 @@
       "year": 2025
     },
     {
-      "id": "sub-117",
+      "id": "sub-120",
       "name": "Computer Graphics",
       "code": "BCS053",
       "course": "B.Tech",
@@ -1054,7 +1081,7 @@
       "year": 2025
     },
     {
-      "id": "sub-118",
+      "id": "sub-121",
       "name": "Application of Soft Computing",
       "code": "BCS056",
       "course": "B.Tech",
@@ -1063,7 +1090,7 @@
       "year": 2025
     },
     {
-      "id": "sub-119",
+      "id": "sub-122",
       "name": "FLUID MECHANICS",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1072,7 +1099,7 @@
       "year": 2025
     },
     {
-      "id": "sub-120",
+      "id": "sub-123",
       "name": "Digital Electronics",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1081,7 +1108,7 @@
       "year": 2025
     },
     {
-      "id": "sub-121",
+      "id": "sub-124",
       "name": "Electrical Machines 1",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1090,7 +1117,7 @@
       "year": 2025
     },
     {
-      "id": "sub-122",
+      "id": "sub-125",
       "name": "EFT",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1099,7 +1126,7 @@
       "year": 2025
     },
     {
-      "id": "sub-123",
+      "id": "sub-126",
       "name": "APPLIED THERMODYNAMICS",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1108,7 +1135,7 @@
       "year": 2025
     },
     {
-      "id": "sub-124",
+      "id": "sub-127",
       "name": "EMI",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1117,7 +1144,7 @@
       "year": 2025
     },
     {
-      "id": "sub-125",
+      "id": "sub-128",
       "name": "BSS",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1126,7 +1153,7 @@
       "year": 2025
     },
     {
-      "id": "sub-126",
+      "id": "sub-129",
       "name": "ENGINEERING MECHANICS AND STRENGTH MATERIALS",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1135,7 +1162,7 @@
       "year": 2025
     },
     {
-      "id": "sub-127",
+      "id": "sub-130",
       "name": "FLUID MECHANICS AND FLUID MACHINES",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1144,7 +1171,7 @@
       "year": 2025
     },
     {
-      "id": "sub-128",
+      "id": "sub-131",
       "name": "MANUFACTURING PROCESS",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1153,7 +1180,7 @@
       "year": 2025
     },
     {
-      "id": "sub-129",
+      "id": "sub-132",
       "name": "7th Semester Open Elective",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1162,7 +1189,7 @@
       "year": 2025
     },
     {
-      "id": "sub-130",
+      "id": "sub-133",
       "name": "INTRODUCTION TO SOLID MECHANICS",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1171,7 +1198,7 @@
       "year": 2025
     },
     {
-      "id": "sub-131",
+      "id": "sub-134",
       "name": "MATERIAL TESTING AND CONSTRUCTION PRACTICES",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1180,7 +1207,7 @@
       "year": 2025
     },
     {
-      "id": "sub-132",
+      "id": "sub-135",
       "name": "THERMODYNAMICS",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1189,7 +1216,7 @@
       "year": 2025
     },
     {
-      "id": "sub-133",
+      "id": "sub-136",
       "name": "Digital System Design ECE",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1198,7 +1225,7 @@
       "year": 2025
     },
     {
-      "id": "sub-134",
+      "id": "sub-137",
       "name": "7th Semester CSE AI",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1207,7 +1234,7 @@
       "year": 2025
     },
     {
-      "id": "sub-135",
+      "id": "sub-138",
       "name": "NAS",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1216,7 +1243,7 @@
       "year": 2025
     },
     {
-      "id": "sub-136",
+      "id": "sub-139",
       "name": "Operating Systems",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1225,7 +1252,7 @@
       "year": 2025
     },
     {
-      "id": "sub-137",
+      "id": "sub-140",
       "name": "Technical Communication",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1234,7 +1261,7 @@
       "year": 2025
     },
     {
-      "id": "sub-138",
+      "id": "sub-141",
       "name": "4TH SEM Analog Circuits",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1243,7 +1270,7 @@
       "year": 2025
     },
     {
-      "id": "sub-139",
+      "id": "sub-142",
       "name": "MATERIAL ENGINEERING",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1252,7 +1279,7 @@
       "year": 2025
     },
     {
-      "id": "sub-140",
+      "id": "sub-143",
       "name": "4TH SEM Communication Engineering",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1261,7 +1288,7 @@
       "year": 2025
     },
     {
-      "id": "sub-141",
+      "id": "sub-144",
       "name": "4TH SEM SIGNAL SYSTEM",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1270,7 +1297,7 @@
       "year": 2025
     },
     {
-      "id": "sub-142",
+      "id": "sub-145",
       "name": "5th Semester",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1279,7 +1306,7 @@
       "year": 2025
     },
     {
-      "id": "sub-143",
+      "id": "sub-146",
       "name": "Data Structures",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1288,7 +1315,7 @@
       "year": 2025
     },
     {
-      "id": "sub-144",
+      "id": "sub-147",
       "name": "Engineering 5th Semester",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1297,7 +1324,7 @@
       "year": 2025
     },
     {
-      "id": "sub-145",
+      "id": "sub-148",
       "name": "Python Programming",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1306,7 +1333,7 @@
       "year": 2025
     },
     {
-      "id": "sub-146",
+      "id": "sub-149",
       "name": "MATH 4",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1315,7 +1342,7 @@
       "year": 2025
     },
     {
-      "id": "sub-147",
+      "id": "sub-150",
       "name": "Computer Organization & Architecture",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1324,7 +1351,7 @@
       "year": 2025
     },
     {
-      "id": "sub-148",
+      "id": "sub-151",
       "name": "7th Semester EE and EEE",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1333,7 +1360,7 @@
       "year": 2025
     },
     {
-      "id": "sub-149",
+      "id": "sub-152",
       "name": "7th Semester ECE",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1342,7 +1369,7 @@
       "year": 2025
     },
     {
-      "id": "sub-150",
+      "id": "sub-153",
       "name": "7th Semester Civil Engineering",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1351,7 +1378,7 @@
       "year": 2025
     },
     {
-      "id": "sub-151",
+      "id": "sub-154",
       "name": "JAVA",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1360,7 +1387,7 @@
       "year": 2025
     },
     {
-      "id": "sub-152",
+      "id": "sub-155",
       "name": "CSS",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1369,7 +1396,7 @@
       "year": 2025
     },
     {
-      "id": "sub-153",
+      "id": "sub-156",
       "name": "7th Semester Biotechnology",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1378,7 +1405,7 @@
       "year": 2025
     },
     {
-      "id": "sub-154",
+      "id": "sub-157",
       "name": "Renewable Energy Resources 7th Sem",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1387,7 +1414,7 @@
       "year": 2025
     },
     {
-      "id": "sub-155",
+      "id": "sub-158",
       "name": "CSE IT Other Branch Syllabus",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1396,7 +1423,7 @@
       "year": 2026
     },
     {
-      "id": "sub-156",
+      "id": "sub-159",
       "name": "6th Semester",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1405,7 +1432,7 @@
       "year": 2025
     },
     {
-      "id": "sub-157",
+      "id": "sub-160",
       "name": "CSE IT Other Branch Syllabus [",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1414,7 +1441,7 @@
       "year": 2025
     },
     {
-      "id": "sub-158",
+      "id": "sub-161",
       "name": "Discrete Structures & Theory of Logic",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1423,7 +1450,7 @@
       "year": 2025
     },
     {
-      "id": "sub-159",
+      "id": "sub-162",
       "name": "6th Semester s",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1432,7 +1459,7 @@
       "year": 2025
     },
     {
-      "id": "sub-160",
+      "id": "sub-163",
       "name": "Open Elective Common to All Branches",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1441,7 +1468,7 @@
       "year": 2025
     },
     {
-      "id": "sub-161",
+      "id": "sub-164",
       "name": "Digital Communication",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1450,7 +1477,7 @@
       "year": 2025
     },
     {
-      "id": "sub-162",
+      "id": "sub-165",
       "name": "CAD CAM",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1459,7 +1486,7 @@
       "year": 2025
     },
     {
-      "id": "sub-163",
+      "id": "sub-166",
       "name": "Theory of Machines",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1468,7 +1495,7 @@
       "year": 2025
     },
     {
-      "id": "sub-164",
+      "id": "sub-167",
       "name": "Tribology",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1477,7 +1504,7 @@
       "year": 2025
     },
     {
-      "id": "sub-165",
+      "id": "sub-168",
       "name": "CMOS Digital Design Techniques",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1486,7 +1513,7 @@
       "year": 2025
     },
     {
-      "id": "sub-166",
+      "id": "sub-169",
       "name": "Big Data",
       "code": "BCS061",
       "course": "B.Tech",
@@ -1495,7 +1522,7 @@
       "year": 2025
     },
     {
-      "id": "sub-167",
+      "id": "sub-170",
       "name": "Computational Fluid Dynamics",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1504,7 +1531,7 @@
       "year": 2025
     },
     {
-      "id": "sub-168",
+      "id": "sub-171",
       "name": "Transportation Engineering",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1513,7 +1540,7 @@
       "year": 2025
     },
     {
-      "id": "sub-169",
+      "id": "sub-172",
       "name": "Refrigeration & Air Conditioning",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1522,7 +1549,7 @@
       "year": 2025
     },
     {
-      "id": "sub-170",
+      "id": "sub-173",
       "name": "Advanced Structural Analysis",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1531,7 +1558,7 @@
       "year": 2025
     },
     {
-      "id": "sub-171",
+      "id": "sub-174",
       "name": "Microwave Engineering",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1540,7 +1567,7 @@
       "year": 2025
     },
     {
-      "id": "sub-172",
+      "id": "sub-175",
       "name": "Industrial Robotics",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1549,7 +1576,7 @@
       "year": 2025
     },
     {
-      "id": "sub-173",
+      "id": "sub-176",
       "name": "Design of Concrete Structures",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1558,7 +1585,7 @@
       "year": 2025
     },
     {
-      "id": "sub-174",
+      "id": "sub-177",
       "name": "Foundation Design",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1567,7 +1594,7 @@
       "year": 2025
     },
     {
-      "id": "sub-175",
+      "id": "sub-178",
       "name": "River Engineering",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1576,7 +1603,7 @@
       "year": 2025
     },
     {
-      "id": "sub-176",
+      "id": "sub-179",
       "name": "Business Intelligence and Analytics",
       "code": "BCDS051",
       "course": "B.Tech",
@@ -1585,7 +1612,7 @@
       "year": 2025
     },
     {
-      "id": "sub-177",
+      "id": "sub-180",
       "name": "Repair and Rehabilitation of Structures",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1594,7 +1621,7 @@
       "year": 2025
     },
     {
-      "id": "sub-178",
+      "id": "sub-181",
       "name": "SOFTWARE PROJECT MANAGEMENT",
       "code": "BOE068",
       "course": "B.Tech",
@@ -1603,7 +1630,7 @@
       "year": 2025
     },
     {
-      "id": "sub-179",
+      "id": "sub-182",
       "name": "Image Analytics",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1612,7 +1639,7 @@
       "year": 2025
     },
     {
-      "id": "sub-180",
+      "id": "sub-183",
       "name": "GIS & REMOTE SENSING",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1621,7 +1648,7 @@
       "year": 2025
     },
     {
-      "id": "sub-181",
+      "id": "sub-184",
       "name": "Cyber Forensic analytics",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1630,7 +1657,7 @@
       "year": 2025
     },
     {
-      "id": "sub-182",
+      "id": "sub-185",
       "name": "Antenna and Wave Propagation",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1639,7 +1666,7 @@
       "year": 2025
     },
     {
-      "id": "sub-183",
+      "id": "sub-186",
       "name": "BASICS OF DATA BASE MANAGEMENT SYSTEM",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1648,7 +1675,7 @@
       "year": 2025
     },
     {
-      "id": "sub-184",
+      "id": "sub-187",
       "name": "Augmented & Virtual Reality",
       "code": "BCS062",
       "course": "B.Tech",
@@ -1657,7 +1684,7 @@
       "year": 2025
     },
     {
-      "id": "sub-185",
+      "id": "sub-188",
       "name": "Satellite Communication",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1666,7 +1693,7 @@
       "year": 2025
     },
     {
-      "id": "sub-186",
+      "id": "sub-189",
       "name": "Data Compression",
       "code": "BCS064",
       "course": "B.Tech",
@@ -1675,7 +1702,7 @@
       "year": 2025
     },
     {
-      "id": "sub-187",
+      "id": "sub-190",
       "name": "EMBEDDED SYSTEM",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1684,7 +1711,7 @@
       "year": 2025
     },
     {
-      "id": "sub-188",
+      "id": "sub-191",
       "name": "OBJECT ORIENTED PROGRAMMING",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1693,7 +1720,7 @@
       "year": 2025
     },
     {
-      "id": "sub-189",
+      "id": "sub-192",
       "name": "COMPUTER BASED NUMERICAL TECHNIQUES",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1702,7 +1729,7 @@
       "year": 2025
     },
     {
-      "id": "sub-190",
+      "id": "sub-193",
       "name": "Machine Learning Techniques",
       "code": "BCS055",
       "course": "B.Tech",
@@ -1711,7 +1738,7 @@
       "year": 2025
     },
     {
-      "id": "sub-191",
+      "id": "sub-194",
       "name": "Data Communication Networks",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1720,7 +1747,7 @@
       "year": 2025
     },
     {
-      "id": "sub-192",
+      "id": "sub-195",
       "name": "Blockchain Architecture Design",
       "code": "BCS063",
       "course": "B.Tech",
@@ -1729,7 +1756,7 @@
       "year": 2025
     },
     {
-      "id": "sub-193",
+      "id": "sub-196",
       "name": "INTRODUCTION TO MEMS",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1738,7 +1765,7 @@
       "year": 2025
     },
     {
-      "id": "sub-194",
+      "id": "sub-197",
       "name": "UNDERSTANDING THE HUMAN BEING",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1747,7 +1774,7 @@
       "year": 2025
     },
     {
-      "id": "sub-195",
+      "id": "sub-198",
       "name": "IDEA TO BUSINESS MODEL",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1756,7 +1783,7 @@
       "year": 2025
     },
     {
-      "id": "sub-196",
+      "id": "sub-199",
       "name": "Social Media Analytics and Data Analysis",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1765,7 +1792,7 @@
       "year": 2025
     },
     {
-      "id": "sub-197",
+      "id": "sub-200",
       "name": "MICROPROCESSOR",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1774,7 +1801,7 @@
       "year": 2025
     },
     {
-      "id": "sub-198",
+      "id": "sub-201",
       "name": "Power Electronics",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1783,7 +1810,7 @@
       "year": 2025
     },
     {
-      "id": "sub-199",
+      "id": "sub-202",
       "name": "IBM",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1792,7 +1819,7 @@
       "year": 2025
     },
     {
-      "id": "sub-200",
+      "id": "sub-203",
       "name": "Power System",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1801,7 +1828,7 @@
       "year": 2025
     },
     {
-      "id": "sub-201",
+      "id": "sub-204",
       "name": "Special Electrical Machines",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1810,7 +1837,7 @@
       "year": 2025
     },
     {
-      "id": "sub-202",
+      "id": "sub-205",
       "name": "Electrical and Hybrid Vehicles",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1819,7 +1846,7 @@
       "year": 2025
     },
     {
-      "id": "sub-203",
+      "id": "sub-206",
       "name": "Microprocessor",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1828,7 +1855,7 @@
       "year": 2025
     },
     {
-      "id": "sub-204",
+      "id": "sub-207",
       "name": "QUALITY CONTROL & RELIABILITY",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1837,7 +1864,7 @@
       "year": 2025
     },
     {
-      "id": "sub-205",
+      "id": "sub-208",
       "name": "Digital Control System",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1846,7 +1873,7 @@
       "year": 2025
     },
     {
-      "id": "sub-206",
+      "id": "sub-209",
       "name": "Electrical Machine Design",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1855,7 +1882,7 @@
       "year": 2025
     },
     {
-      "id": "sub-207",
+      "id": "sub-210",
       "name": "Common EITK",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1864,7 +1891,7 @@
       "year": 2025
     },
     {
-      "id": "sub-208",
+      "id": "sub-211",
       "name": "Web Designing",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1873,7 +1900,7 @@
       "year": 2025
     },
     {
-      "id": "sub-209",
+      "id": "sub-212",
       "name": "Quantity Estimation and Construction Management",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1882,7 +1909,7 @@
       "year": 2025
     },
     {
-      "id": "sub-210",
+      "id": "sub-213",
       "name": "Communication Skills",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1891,7 +1918,7 @@
       "year": 2025
     },
     {
-      "id": "sub-211",
+      "id": "sub-214",
       "name": "Sensor and Instrumentation Technologies for Civil Engi",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1900,7 +1927,7 @@
       "year": 2025
     },
     {
-      "id": "sub-212",
+      "id": "sub-215",
       "name": "GIS and Advance Remote Sensing",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1909,7 +1936,7 @@
       "year": 2025
     },
     {
-      "id": "sub-213",
+      "id": "sub-216",
       "name": "Air and Noise Pollution Control",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1918,7 +1945,7 @@
       "year": 2025
     },
     {
-      "id": "sub-214",
+      "id": "sub-217",
       "name": "Open Elective",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1927,7 +1954,7 @@
       "year": 2025
     },
     {
-      "id": "sub-215",
+      "id": "sub-218",
       "name": "Mechatronic Systems",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1936,7 +1963,7 @@
       "year": 2025
     },
     {
-      "id": "sub-216",
+      "id": "sub-219",
       "name": "Fundamentals Of Computer",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1945,7 +1972,7 @@
       "year": 2025
     },
     {
-      "id": "sub-217",
+      "id": "sub-220",
       "name": "Problem Solving Using C",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1954,7 +1981,7 @@
       "year": 2025
     },
     {
-      "id": "sub-218",
+      "id": "sub-221",
       "name": "Techniques In Biotechnology",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1963,7 +1990,7 @@
       "year": 2025
     },
     {
-      "id": "sub-219",
+      "id": "sub-222",
       "name": "Information Systems",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1972,16 +1999,7 @@
       "year": 2025
     },
     {
-      "id": "sub-220",
-      "name": "Materials Engineering",
-      "code": "AKTU",
-      "course": "B.Tech",
-      "branch": "All Branches",
-      "semester": 3,
-      "year": 2025
-    },
-    {
-      "id": "sub-221",
+      "id": "sub-223",
       "name": "Quantity Estimation And Construction Management",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1990,7 +2008,7 @@
       "year": 2025
     },
     {
-      "id": "sub-222",
+      "id": "sub-224",
       "name": "Fundamentals of Electrical Engineering",
       "code": "AKTU",
       "course": "B.Tech",
@@ -1999,7 +2017,7 @@
       "year": 2025
     },
     {
-      "id": "sub-223",
+      "id": "sub-225",
       "name": "Calculus and Linear Algebra",
       "code": "AKTU",
       "course": "B.Tech",
@@ -2008,7 +2026,7 @@
       "year": 2025
     },
     {
-      "id": "sub-224",
+      "id": "sub-226",
       "name": "Introduction to AI & Prompt Engineering",
       "code": "AKTU",
       "course": "B.Tech",
@@ -2017,7 +2035,7 @@
       "year": 2025
     },
     {
-      "id": "sub-225",
+      "id": "sub-227",
       "name": "Programming Languages",
       "code": "AKTU",
       "course": "B.Tech",
@@ -2026,7 +2044,7 @@
       "year": 2025
     },
     {
-      "id": "sub-226",
+      "id": "sub-228",
       "name": "Professional Communication",
       "code": "AKTU",
       "course": "B.Tech",
@@ -2035,7 +2053,7 @@
       "year": 2025
     },
     {
-      "id": "sub-227",
+      "id": "sub-229",
       "name": "Indian Knowledge System",
       "code": "AKTU",
       "course": "B.Tech",
@@ -2044,7 +2062,7 @@
       "year": 2025
     },
     {
-      "id": "sub-228",
+      "id": "sub-230",
       "name": "Object Oriented Programming with Java Free",
       "code": "AKTU",
       "course": "B.Tech",
@@ -2053,7 +2071,7 @@
       "year": 2025
     },
     {
-      "id": "sub-229",
+      "id": "sub-231",
       "name": "EEE 6th Semester s",
       "code": "AKTU",
       "course": "B.Tech",
@@ -2062,7 +2080,7 @@
       "year": 2025
     },
     {
-      "id": "sub-230",
+      "id": "sub-232",
       "name": "Engineering 6th Semester",
       "code": "AKTU",
       "course": "B.Tech",
@@ -2071,7 +2089,16 @@
       "year": 2025
     },
     {
-      "id": "sub-231",
+      "id": "sub-233",
+      "name": "Mechanical 5th Sem Quantum",
+      "code": "AKTU",
+      "course": "B.Tech",
+      "branch": "ME",
+      "semester": 5,
+      "year": 2025
+    },
+    {
+      "id": "sub-234",
       "name": "Cyber Security",
       "code": "AKTU",
       "course": "B.Tech",
@@ -2080,7 +2107,16 @@
       "year": 2025
     },
     {
-      "id": "sub-232",
+      "id": "sub-235",
+      "name": "Mechanical 6th Sem Quantum",
+      "code": "AKTU",
+      "course": "B.Tech",
+      "branch": "ME",
+      "semester": 6,
+      "year": 2025
+    },
+    {
+      "id": "sub-236",
       "name": "6th Sem EEE EE s",
       "code": "AKTU",
       "course": "B.Tech",
@@ -2089,7 +2125,7 @@
       "year": 2025
     },
     {
-      "id": "sub-233",
+      "id": "sub-237",
       "name": "1st & Phase",
       "code": "AKTU",
       "course": "B.Tech",
@@ -2098,7 +2134,7 @@
       "year": 2025
     },
     {
-      "id": "sub-234",
+      "id": "sub-238",
       "name": "6th Sem s CSE and Allied",
       "code": "AKTU",
       "course": "B.Tech",
@@ -2107,7 +2143,7 @@
       "year": 2025
     },
     {
-      "id": "sub-235",
+      "id": "sub-239",
       "name": "20 Automation and robotics most important Questions",
       "code": "AKTU",
       "course": "B.Tech",
@@ -2116,7 +2152,7 @@
       "year": 2025
     },
     {
-      "id": "sub-236",
+      "id": "sub-240",
       "name": "Mechanical",
       "code": "AKTU",
       "course": "B.Tech",
@@ -2125,7 +2161,7 @@
       "year": 2025
     },
     {
-      "id": "sub-237",
+      "id": "sub-241",
       "name": "EEE EN",
       "code": "AKTU",
       "course": "B.Tech",
@@ -2134,7 +2170,7 @@
       "year": 2025
     },
     {
-      "id": "sub-238",
+      "id": "sub-242",
       "name": "CIVIL",
       "code": "AKTU",
       "course": "B.Tech",
@@ -2143,7 +2179,7 @@
       "year": 2025
     },
     {
-      "id": "sub-239",
+      "id": "sub-243",
       "name": "ECE",
       "code": "AKTU",
       "course": "B.Tech",
@@ -2152,7 +2188,7 @@
       "year": 2025
     },
     {
-      "id": "sub-240",
+      "id": "sub-244",
       "name": "Programming & Cheatsheets",
       "code": "AKTU",
       "course": "B.Tech",
@@ -2579,11 +2615,11 @@
     {
       "id": "ng-24-bec101",
       "title": "Analog Electronics Circuits/ 18-19 — Open Elective 2nd Year Quantum pdf",
-      "subject": "Fundamentals of Electronics Engineering",
+      "subject": "Analog Electronics Circuits",
       "subjectCode": "BEC101",
       "course": "B.Tech",
-      "branch": "All Branches",
-      "semester": 2,
+      "branch": "ECE",
+      "semester": 3,
       "year": 2018,
       "category": "quantum",
       "unit": "All Units",
@@ -2618,8 +2654,8 @@
       "subject": "Digital Electronics",
       "subjectCode": "BEC101",
       "course": "B.Tech",
-      "branch": "All Branches",
-      "semester": 2,
+      "branch": "ECE",
+      "semester": 3,
       "year": 2023,
       "category": "quantum",
       "unit": "All Units",
@@ -2867,7 +2903,7 @@
     {
       "id": "ng-40-aktu",
       "title": "Manufacturing Processes/ 22-23 — Mechanical 2nd Year Quantum pdf",
-      "subject": "Fundamentals of Mechanical Engineering",
+      "subject": "Manufacturing Processes",
       "subjectCode": "AKTU",
       "course": "B.Tech",
       "branch": "ME",
@@ -2885,7 +2921,7 @@
     {
       "id": "ng-41-aktu",
       "title": "Materials Engineering/ 22-23 — Mechanical 2nd Year Quantum pdf",
-      "subject": "Fundamentals of Mechanical Engineering",
+      "subject": "Materials Engineering",
       "subjectCode": "AKTU",
       "course": "B.Tech",
       "branch": "ME",
@@ -3375,7 +3411,7 @@
       "subjectCode": "BEC101",
       "course": "B.Tech",
       "branch": "ECE",
-      "semester": 2,
+      "semester": 3,
       "year": 2023,
       "category": "quantum",
       "unit": "All Units",
@@ -5408,7 +5444,7 @@
       "subject": "Analog Electronics Circuits",
       "subjectCode": "BOE308",
       "course": "B.Tech",
-      "branch": "All Branches",
+      "branch": "ECE",
       "semester": 3,
       "year": 2025,
       "category": "question-paper",
@@ -5426,8 +5462,8 @@
       "subject": "Analog Electronics Circuits",
       "subjectCode": "BOE308",
       "course": "B.Tech",
-      "branch": "All Branches",
-      "semester": 4,
+      "branch": "ECE",
+      "semester": 3,
       "year": 2025,
       "category": "question-paper",
       "unit": "All Units",
@@ -5444,7 +5480,7 @@
       "subject": "Analog Electronics Circuits",
       "subjectCode": "BOE308",
       "course": "B.Tech",
-      "branch": "All Branches",
+      "branch": "ECE",
       "semester": 3,
       "year": 2025,
       "category": "question-paper",
@@ -5462,8 +5498,8 @@
       "subject": "Analog Electronics Circuits",
       "subjectCode": "BOE308",
       "course": "B.Tech",
-      "branch": "All Branches",
-      "semester": 4,
+      "branch": "ECE",
+      "semester": 3,
       "year": 2025,
       "category": "question-paper",
       "unit": "All Units",
@@ -5480,7 +5516,7 @@
       "subject": "Analog Electronics Circuits",
       "subjectCode": "BOE308",
       "course": "B.Tech",
-      "branch": "All Branches",
+      "branch": "ECE",
       "semester": 3,
       "year": 2025,
       "category": "question-paper",
@@ -5498,8 +5534,8 @@
       "subject": "Analog Electronics Circuits",
       "subjectCode": "BOE308",
       "course": "B.Tech",
-      "branch": "All Branches",
-      "semester": 4,
+      "branch": "ECE",
+      "semester": 3,
       "year": 2025,
       "category": "question-paper",
       "unit": "All Units",
@@ -5516,8 +5552,8 @@
       "subject": "Analog Electronics Circuits",
       "subjectCode": "BOE308",
       "course": "B.Tech",
-      "branch": "All Branches",
-      "semester": 4,
+      "branch": "ECE",
+      "semester": 3,
       "year": 2025,
       "category": "question-paper",
       "unit": "All Units",
@@ -5534,8 +5570,8 @@
       "subject": "Analog Electronics Circuits",
       "subjectCode": "BOE308",
       "course": "B.Tech",
-      "branch": "All Branches",
-      "semester": 4,
+      "branch": "ECE",
+      "semester": 3,
       "year": 2025,
       "category": "question-paper",
       "unit": "All Units",
@@ -5714,7 +5750,7 @@
       "subject": "Digital Electronics",
       "subjectCode": "BOE310",
       "course": "B.Tech",
-      "branch": "All Branches",
+      "branch": "ECE",
       "semester": 3,
       "year": 2025,
       "category": "question-paper",
@@ -5732,8 +5768,8 @@
       "subject": "Digital Electronics",
       "subjectCode": "BOE310",
       "course": "B.Tech",
-      "branch": "All Branches",
-      "semester": 4,
+      "branch": "ECE",
+      "semester": 3,
       "year": 2025,
       "category": "question-paper",
       "unit": "All Units",
@@ -5750,7 +5786,7 @@
       "subject": "Digital Electronics",
       "subjectCode": "BOE310",
       "course": "B.Tech",
-      "branch": "All Branches",
+      "branch": "ECE",
       "semester": 3,
       "year": 2025,
       "category": "question-paper",
@@ -5768,8 +5804,8 @@
       "subject": "Digital Electronics",
       "subjectCode": "BOE310",
       "course": "B.Tech",
-      "branch": "All Branches",
-      "semester": 4,
+      "branch": "ECE",
+      "semester": 3,
       "year": 2025,
       "category": "question-paper",
       "unit": "All Units",
@@ -5786,7 +5822,7 @@
       "subject": "Digital Electronics",
       "subjectCode": "BOE310",
       "course": "B.Tech",
-      "branch": "All Branches",
+      "branch": "ECE",
       "semester": 3,
       "year": 2025,
       "category": "question-paper",
@@ -5804,7 +5840,7 @@
       "subject": "Digital Electronics",
       "subjectCode": "BOE310",
       "course": "B.Tech",
-      "branch": "All Branches",
+      "branch": "ECE",
       "semester": 3,
       "year": 2025,
       "category": "question-paper",
@@ -5822,8 +5858,8 @@
       "subject": "Digital Electronics",
       "subjectCode": "BOE310",
       "course": "B.Tech",
-      "branch": "All Branches",
-      "semester": 4,
+      "branch": "ECE",
+      "semester": 3,
       "year": 2025,
       "category": "question-paper",
       "unit": "All Units",
@@ -5840,7 +5876,7 @@
       "subject": "Digital Electronics",
       "subjectCode": "BOE310",
       "course": "B.Tech",
-      "branch": "All Branches",
+      "branch": "ECE",
       "semester": 3,
       "year": 2025,
       "category": "question-paper",
@@ -5858,8 +5894,8 @@
       "subject": "Digital Electronics",
       "subjectCode": "BOE310",
       "course": "B.Tech",
-      "branch": "All Branches",
-      "semester": 4,
+      "branch": "ECE",
+      "semester": 3,
       "year": 2025,
       "category": "question-paper",
       "unit": "All Units",
@@ -28322,7 +28358,7 @@
       "subject": "Materials Engineering",
       "subjectCode": "AKTU",
       "course": "B.Tech",
-      "branch": "All Branches",
+      "branch": "ME",
       "semester": 3,
       "year": 2025,
       "category": "notes",
@@ -30065,7 +30101,7 @@
     {
       "id": "ng-all-sem5-1561",
       "title": "Download PDF — Mechanical 5th Semester Quantum Series PDF",
-      "subject": "Fundamentals of Mechanical Engineering",
+      "subject": "Mechanical 5th Sem Quantum",
       "subjectCode": "AKTU",
       "course": "B.Tech",
       "branch": "ME",
@@ -30083,7 +30119,7 @@
     {
       "id": "ng-all-sem5-1562",
       "title": "Download PDF — Mechanical 5th Semester Quantum Series PDF",
-      "subject": "Fundamentals of Mechanical Engineering",
+      "subject": "Mechanical 5th Sem Quantum",
       "subjectCode": "AKTU",
       "course": "B.Tech",
       "branch": "ME",
@@ -30101,7 +30137,7 @@
     {
       "id": "ng-all-sem5-1563",
       "title": "Download PDF — Mechanical 5th Semester Quantum Series PDF",
-      "subject": "Fundamentals of Mechanical Engineering",
+      "subject": "Mechanical 5th Sem Quantum",
       "subjectCode": "AKTU",
       "course": "B.Tech",
       "branch": "ME",
@@ -30119,7 +30155,7 @@
     {
       "id": "ng-all-sem5-1564",
       "title": "Download PDF — Mechanical 5th Semester Quantum Series PDF",
-      "subject": "Fundamentals of Mechanical Engineering",
+      "subject": "Mechanical 5th Sem Quantum",
       "subjectCode": "AKTU",
       "course": "B.Tech",
       "branch": "ME",
@@ -30659,7 +30695,7 @@
     {
       "id": "ng-all-sem6-1594",
       "title": "Download PDF — Latest 6th Sem Mechanical Engineering Quantum 3rd Year",
-      "subject": "Fundamentals of Mechanical Engineering",
+      "subject": "Mechanical 6th Sem Quantum",
       "subjectCode": "AKTU",
       "course": "B.Tech",
       "branch": "ME",
@@ -30677,7 +30713,7 @@
     {
       "id": "ng-all-sem6-1595",
       "title": "Download PDF — Latest 6th Sem Mechanical Engineering Quantum 3rd Year",
-      "subject": "Fundamentals of Mechanical Engineering",
+      "subject": "Mechanical 6th Sem Quantum",
       "subjectCode": "AKTU",
       "course": "B.Tech",
       "branch": "ME",
@@ -30695,7 +30731,7 @@
     {
       "id": "ng-all-sem6-1596",
       "title": "Download PDF — Latest 6th Sem Mechanical Engineering Quantum 3rd Year",
-      "subject": "Fundamentals of Mechanical Engineering",
+      "subject": "Mechanical 6th Sem Quantum",
       "subjectCode": "AKTU",
       "course": "B.Tech",
       "branch": "ME",
@@ -30713,7 +30749,7 @@
     {
       "id": "ng-all-sem6-1597",
       "title": "Download PDF — Latest 6th Sem Mechanical Engineering Quantum 3rd Year",
-      "subject": "Fundamentals of Mechanical Engineering",
+      "subject": "Mechanical 6th Sem Quantum",
       "subjectCode": "AKTU",
       "course": "B.Tech",
       "branch": "ME",
