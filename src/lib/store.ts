@@ -1,17 +1,20 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import {
-  RESOURCES,
-  SUBJECTS,
-  type Resource,
-  type SubjectItem,
-} from "@/data/resources";
+import bundledDb from "../../data/db.json";
+import type { Resource, SubjectItem } from "@/data/resources";
 
 const STORE_EVENT = "quantiqora-store-updated";
 
-let serverResources: Resource[] = RESOURCES;
-let serverSubjects: SubjectItem[] = SUBJECTS;
+const INITIAL_RESOURCES: Resource[] = Array.isArray(bundledDb.resources)
+  ? (bundledDb.resources as Resource[])
+  : [];
+const INITIAL_SUBJECTS: SubjectItem[] = Array.isArray(bundledDb.subjects)
+  ? (bundledDb.subjects as SubjectItem[])
+  : [];
+
+let serverResources: Resource[] = INITIAL_RESOURCES;
+let serverSubjects: SubjectItem[] = INITIAL_SUBJECTS;
 let hasHydrated = false;
 let hydrationPromise: Promise<void> | null = null;
 
@@ -35,14 +38,14 @@ export async function refreshStore(): Promise<void> {
 
     if (subRes.ok) {
       const data = (await subRes.json()) as { subjects?: SubjectItem[] };
-      if (Array.isArray(data.subjects)) {
+      if (Array.isArray(data.subjects) && data.subjects.length > 0) {
         serverSubjects = data.subjects;
       }
     }
 
     if (resRes.ok) {
       const data = (await resRes.json()) as { resources?: Resource[] };
-      if (Array.isArray(data.resources)) {
+      if (Array.isArray(data.resources) && data.resources.length > 0) {
         serverResources = data.resources;
       }
     }
@@ -50,7 +53,7 @@ export async function refreshStore(): Promise<void> {
     hasHydrated = true;
     notify();
   } catch {
-    // Keep current state on network failure
+    // Keep bundled state on network failure
   }
 }
 
@@ -66,7 +69,7 @@ function getResourcesSnapshot(): Resource[] {
 }
 
 function getResourcesServerSnapshot(): Resource[] {
-  return RESOURCES;
+  return INITIAL_RESOURCES;
 }
 
 function getSubjectsSnapshot(): SubjectItem[] {
@@ -74,7 +77,7 @@ function getSubjectsSnapshot(): SubjectItem[] {
 }
 
 function getSubjectsServerSnapshot(): SubjectItem[] {
-  return SUBJECTS;
+  return INITIAL_SUBJECTS;
 }
 
 export function useResources(): Resource[] {
