@@ -20,6 +20,25 @@ interface ResourceExplorerProps {
   pageSize?: number;
 }
 
+function matchesSemester(
+  item: { semester: number; subjectCode: string; subject: string },
+  selectedSem: number | "all"
+): boolean {
+  if (selectedSem === "all") return true;
+  if (item.semester === selectedSem) return true;
+
+  // AKTU 1st Year (Sem 1 & 2) rotates Physics/Chemistry cycle subjects across both semesters
+  if ((selectedSem === 1 || selectedSem === 2) && (item.semester === 1 || item.semester === 2)) {
+    const isMath1 = item.subjectCode === "BAS103" || /mathematics-?i\b/i.test(item.subject);
+    const isMath2 = item.subjectCode === "BAS203" || /mathematics-?ii\b/i.test(item.subject);
+    if (selectedSem === 1 && isMath2) return false;
+    if (selectedSem === 2 && isMath1) return false;
+    return true;
+  }
+
+  return false;
+}
+
 export function ResourceExplorer(props: ResourceExplorerProps) {
   const searchParams = useSearchParams();
   return <ResourceExplorerInner key={searchParams.toString()} {...props} />;
@@ -65,7 +84,7 @@ function ResourceExplorerInner({
       if (filters.category !== "all" && item.category !== filters.category) {
         return false;
       }
-      if (filters.semester !== "all" && item.semester !== filters.semester) {
+      if (!matchesSemester(item, filters.semester)) {
         return false;
       }
       if (
@@ -102,7 +121,7 @@ function ResourceExplorerInner({
       if (filters.category !== "all" && item.category !== filters.category) {
         return false;
       }
-      if (filters.semester !== "all" && item.semester !== filters.semester) {
+      if (!matchesSemester(item, filters.semester)) {
         return false;
       }
       if (
