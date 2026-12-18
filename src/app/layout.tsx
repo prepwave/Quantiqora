@@ -18,7 +18,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://hub.quantiqora.workers.dev"),
+  metadataBase: new URL("https://app.quantiqora.workers.dev"),
   title: {
     default: "Quantiqora | Your Complete Exam Preparation Hub",
     template: "%s | Quantiqora",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://hub.quantiqora.workers.dev",
+    url: "https://app.quantiqora.workers.dev",
     siteName: "Quantiqora",
     title: "Quantiqora | Your Complete Exam Preparation Hub",
     description:
