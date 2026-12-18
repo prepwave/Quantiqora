@@ -124,6 +124,16 @@ export const BRANCHES: Resource["branch"][] = [
   "CE",
 ];
 
+export const BRANCH_LABELS: Record<Resource["branch"], string> = {
+  "All Branches": "All Branches",
+  CSE: "CSE",
+  "CSE (AI & ML)": "CSE (AI & ML)",
+  IT: "IT",
+  ECE: "ECE (Electronics)",
+  ME: "ME (Mechanical)",
+  CE: "CE (Civil)",
+};
+
 /**
  * Add your published subjects here (or add them via the /admin panel and export).
  */

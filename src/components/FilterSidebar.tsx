@@ -3,6 +3,7 @@
 import { Filter, RotateCcw } from "lucide-react";
 import {
   BRANCHES,
+  BRANCH_LABELS,
   CATEGORY_META,
   type ResourceCategory,
 } from "@/data/resources";
@@ -133,7 +134,7 @@ export function FilterSidebar({
             <option value="all">All Branches</option>
             {BRANCHES.map((branch) => (
               <option key={branch} value={branch}>
-                {branch}
+                {BRANCH_LABELS[branch]}
               </option>
             ))}
           </select>

@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import {
   BRANCHES,
+  BRANCH_LABELS,
   CATEGORY_META,
   type Resource,
   type ResourceCategory,
@@ -332,7 +333,7 @@ export function GuidedStudyNavigator({
               >
                 <div>
                   <span className="block text-base font-extrabold text-foreground group-hover:text-primary">
-                    {branch}
+                    {BRANCH_LABELS[branch]}
                   </span>
                   <span className="mt-1 block text-xs text-muted">
                     {count} {count === 1 ? "resource" : "resources"} available
