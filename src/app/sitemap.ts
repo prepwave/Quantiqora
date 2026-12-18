@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export const dynamic = "force-static";
 
-const BASE_URL = "https://quantiqora.push9338.workers.dev";
+const BASE_URL = "https://hub.quantiqora.workers.dev";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
