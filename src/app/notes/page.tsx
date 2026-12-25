@@ -2,10 +2,19 @@ import type { Metadata } from "next";
 import { ResourcePageShell } from "@/components/ResourcePageShell";
 
 export const metadata: Metadata = {
-  title: "Lecture Notes & Syllabus",
+  title: "AKTU Lecture Notes & Syllabus PDF — Unit-Wise Study Material",
   description:
-    "Download AKTU semester-wise and unit-wise handwritten notes, typed notes, and official B.Tech syllabus PDFs on Quantiqora.",
+    "Download AKTU semester-wise and unit-wise handwritten notes, typed notes, and official B.Tech syllabus PDFs for CSE, IT, ECE, EE, ME & CE on Quantiqora.",
+  keywords: [
+    "AKTU Notes PDF",
+    "AKTU Handwritten Notes",
+    "AKTU Syllabus PDF",
+    "AKTU Unit Wise Notes",
+    "B.Tech Semester Notes AKTU",
+  ],
+  alternates: { canonical: "/notes" },
   openGraph: {
+    url: "/notes",
     title: "Lecture Notes & Syllabus | Quantiqora",
     description:
       "Unit-wise handwritten & typed AKTU notes plus branch-wise syllabus PDFs.",

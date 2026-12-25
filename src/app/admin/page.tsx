@@ -6,6 +6,10 @@ export const metadata: Metadata = {
   title: "Admin Panel",
   description:
     "Quantiqora Admin Panel — Add subjects, unit-wise Google Drive PDFs, and YouTube lecture/solution video links.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function AdminPage() {

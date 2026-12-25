@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Contact & Contribute",
   description:
     "Reach out to the Quantiqora team to share AKTU PYQs, notes, Quantum PDFs, or suggest new subjects and solution videos.",
+  alternates: { canonical: "/contact" },
   openGraph: {
     title: "Contact & Contribute | Quantiqora",
     description:

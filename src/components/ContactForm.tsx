@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
 
 export function ContactForm() {
@@ -8,15 +9,28 @@ export function ContactForm() {
   const [email, setEmail] = useState("");
   const [type, setType] = useState("General Inquiry");
   const [subject, setSubject] = useState("");
+  const [driveUrl, setDriveUrl] = useState("");
   const [message, setMessage] = useState("");
+  const [copyrightDeclared, setCopyrightDeclared] = useState(false);
+
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
+
+  const isResourceSubmission = type === "Submit Google Drive Resource";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
     setSuccessMessage("");
+
+    if (isResourceSubmission && !copyrightDeclared) {
+      setError(
+        "Please confirm the contributor copyright declaration before submitting."
+      );
+      return;
+    }
+
     setSubmitting(true);
 
     try {
@@ -28,6 +42,8 @@ export function ContactForm() {
           email: email.trim(),
           type,
           subject: subject.trim(),
+          driveUrl: isResourceSubmission ? driveUrl.trim() : "",
+          copyrightDeclared: isResourceSubmission ? copyrightDeclared : false,
           message: message.trim(),
         }),
       });
@@ -57,8 +73,9 @@ export function ContactForm() {
             access_key: data.web3formsKey,
             name: name.trim(),
             email: email.trim(),
-            subject: data.emailSubject || subject.trim() || "Quantiqora Contact",
-            message: `Type: ${type}\nSubject: ${subject.trim()}\n\n${message.trim()}`,
+            subject:
+              data.emailSubject || subject.trim() || "Quantiqora Contact",
+            message: `Type: ${type}\nSubject: ${subject.trim()}\nDrive URL: ${driveUrl.trim() || "N/A"}\n\n${message.trim()}`,
           }),
         });
 
@@ -69,23 +86,29 @@ export function ContactForm() {
 
         if (!w3Res.ok || !w3Data.success) {
           setError(
-            w3Data.message || "Could not deliver email right now. Please retry."
+            w3Data.message ||
+              "Could not deliver email right now. Your submission was saved for admin review."
           );
           return;
         }
 
         setSuccessMessage(
-          "Message sent successfully! Thank you for contacting Quantiqora."
+          isResourceSubmission
+            ? "Submission sent and queued for admin rights review before any public listing."
+            : "Message sent successfully! Thank you for contacting Quantiqora."
         );
       } else {
         setSuccessMessage(
           data.message || "Your message has been sent successfully!"
         );
       }
+
       setName("");
       setEmail("");
       setSubject("");
+      setDriveUrl("");
       setMessage("");
+      setCopyrightDeclared(false);
     } catch {
       setError("Network error while sending message. Please try again.");
     } finally {
@@ -110,6 +133,7 @@ export function ContactForm() {
             id="contact-name"
             type="text"
             required
+            maxLength={100}
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="e.g. Rahul Verma"
@@ -128,6 +152,7 @@ export function ContactForm() {
             id="contact-email"
             type="email"
             required
+            maxLength={160}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
@@ -169,6 +194,7 @@ export function ContactForm() {
           <input
             id="contact-subject"
             type="text"
+            maxLength={160}
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
             placeholder="e.g. BCS501 DBMS 2025 PYQ or Unit 1 Notes"
@@ -177,23 +203,75 @@ export function ContactForm() {
         </div>
       </div>
 
+      {isResourceSubmission && (
+        <div>
+          <label
+            htmlFor="contact-drive-url"
+            className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted"
+          >
+            Google Drive URL (Validated)
+          </label>
+          <input
+            id="contact-drive-url"
+            type="url"
+            value={driveUrl}
+            onChange={(e) => setDriveUrl(e.target.value)}
+            placeholder="https://drive.google.com/file/d/..."
+            className="h-11 w-full rounded-xl border border-border bg-background px-3.5 font-mono text-sm text-foreground focus:border-primary focus:outline-none"
+          />
+        </div>
+      )}
+
       <div>
         <label
           htmlFor="contact-message"
           className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted"
         >
-          Message / Google Drive Link *
+          Message / Details *
         </label>
         <textarea
           id="contact-message"
           rows={5}
           required
+          maxLength={2000}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Write your message, or paste Google Drive PDF link with Subject Name, Code, Semester & Year..."
+          placeholder="Write your message, or describe Subject Name, Code, Semester & Year..."
           className="w-full rounded-xl border border-border bg-background p-3.5 text-sm text-foreground focus:border-primary focus:outline-none"
         />
       </div>
+
+      {isResourceSubmission && (
+        <label className="flex items-start gap-2.5 rounded-xl border border-border bg-surface-elevated p-3.5 text-xs leading-relaxed text-muted">
+          <input
+            type="checkbox"
+            required
+            checked={copyrightDeclared}
+            onChange={(e) => setCopyrightDeclared(e.target.checked)}
+            className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
+          />
+          <span>
+            <strong className="text-foreground">Contributor Declaration:</strong>{" "}
+            I confirm that I created this material or have permission to share
+            it, and it does not include pirated commercial textbooks. Note:
+            checking this box does not alone establish legal authorization —
+            submissions stay pending until admin review.
+          </span>
+        </label>
+      )}
+
+      <p className="text-xs text-muted">
+        By submitting, you agree that your name, email, and message will be
+        processed solely to respond to your request as described in our{" "}
+        <Link href="/privacy-policy" className="text-primary underline">
+          Privacy Policy
+        </Link>
+        . For copyright removal requests, please use the{" "}
+        <Link href="/takedown" className="text-primary underline">
+          Copyright Takedown Form
+        </Link>
+        .
+      </p>
 
       {error && (
         <p role="alert" className="text-sm font-medium text-red-600">

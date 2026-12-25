@@ -2,10 +2,17 @@ import type { Metadata } from "next";
 import { ResourcePageShell } from "@/components/ResourcePageShell";
 
 export const metadata: Metadata = {
-  title: "Assignments & Solutions",
+  title: "AKTU Subject-Wise Assignments & Solutions PDF",
   description:
-    "Download subject-wise AKTU college assignments and step-by-step assignment solution PDFs.",
+    "Download subject-wise AKTU college assignments and step-by-step assignment solution PDFs organized by semester and unit.",
+  keywords: [
+    "AKTU Assignments PDF",
+    "AKTU Solved Assignments",
+    "B.Tech Assignment Solutions AKTU",
+  ],
+  alternates: { canonical: "/assignments" },
   openGraph: {
+    url: "/assignments",
     title: "Assignments & Solutions | Quantiqora",
     description:
       "Subject-wise assignments and solved PDFs for AKTU B.Tech semesters.",

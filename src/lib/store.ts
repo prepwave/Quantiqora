@@ -7,7 +7,10 @@ import type { Resource, SubjectItem } from "@/data/resources";
 const STORE_EVENT = "quantiqora-store-updated";
 
 const INITIAL_RESOURCES: Resource[] = Array.isArray(bundledDb.resources)
-  ? (bundledDb.resources as Resource[])
+  ? (bundledDb.resources as Resource[]).filter(
+      (r) =>
+        r.rightsStatus !== "REMOVED" && r.rightsStatus !== "TAKEDOWN_REQUESTED"
+    )
   : [];
 const INITIAL_SUBJECTS: SubjectItem[] = Array.isArray(bundledDb.subjects)
   ? (bundledDb.subjects as SubjectItem[])

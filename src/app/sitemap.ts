@@ -1,8 +1,22 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
 
-const BASE_URL = "https://app.quantiqora.workers.dev";
+const HIGH_PRIORITY_ROUTES = new Set([
+  "/question-papers",
+  "/notes",
+  "/quantum",
+  "/important-questions",
+  "/assignments",
+]);
+
+const LEGAL_ROUTES = new Set([
+  "/privacy-policy",
+  "/terms",
+  "/cookies",
+  "/takedown",
+]);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
@@ -14,15 +28,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/assignments",
     "/about",
     "/contact",
+    "/takedown",
     "/privacy-policy",
     "/terms",
     "/cookies",
   ];
 
-  return routes.map((route) => ({
-    url: `${BASE_URL}${route}`,
-    lastModified: new Date("2026-12-17"),
-    changeFrequency: route === "" ? "daily" : "weekly",
-    priority: route === "" ? 1.0 : 0.8,
-  }));
+  return routes.map((route) => {
+    let priority = 0.7;
+    if (route === "") priority = 1.0;
+    else if (HIGH_PRIORITY_ROUTES.has(route)) priority = 0.9;
+    else if (LEGAL_ROUTES.has(route)) priority = 0.5;
+
+    return {
+      url: `${SITE_URL}${route}`,
+      lastModified: new Date("2026-12-25"),
+      changeFrequency:
+        route === "" || HIGH_PRIORITY_ROUTES.has(route) ? "daily" : "monthly",
+      priority,
+    };
+  });
 }

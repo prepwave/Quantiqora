@@ -8,13 +8,43 @@ export interface ContactMessage {
   type: string;
   subject: string;
   message: string;
+  copyrightDeclared?: boolean;
+  driveUrl?: string;
+  moderationStatus?: "PENDING_REVIEW" | "APPROVED" | "REJECTED";
   createdAt: string;
+}
+
+export interface TakedownRequest {
+  id: string;
+  claimantName: string;
+  claimantEmail: string;
+  organization?: string;
+  resourceIdOrTitle: string;
+  resourceUrl?: string;
+  reason: string;
+  evidenceUrl?: string;
+  declarationAccepted: boolean;
+  status: "OPEN" | "REMOVED" | "DISMISSED";
+  createdAt: string;
+  reviewedAt?: string;
+  reviewedBy?: string;
+}
+
+export interface AuditLogEntry {
+  id: string;
+  actor: string;
+  action: string;
+  targetId: string;
+  details: string;
+  timestamp: string;
 }
 
 export interface ServerDatabase {
   subjects: SubjectItem[];
   resources: Resource[];
   messages?: ContactMessage[];
+  takedowns?: TakedownRequest[];
+  auditLogs?: AuditLogEntry[];
 }
 
 const initialDb: ServerDatabase = {
@@ -25,6 +55,8 @@ const initialDb: ServerDatabase = {
     ? (bundledDb.resources as Resource[])
     : [],
   messages: [],
+  takedowns: [],
+  auditLogs: [],
 };
 
 // In-memory store for edge/serverless runtimes where filesystem is read-only
@@ -32,6 +64,8 @@ let memoryDb: ServerDatabase = {
   subjects: [...initialDb.subjects],
   resources: [...initialDb.resources],
   messages: [],
+  takedowns: [],
+  auditLogs: [],
 };
 
 export async function readServerDb(): Promise<ServerDatabase> {
@@ -51,6 +85,12 @@ export async function readServerDb(): Promise<ServerDatabase> {
       messages: Array.isArray(parsed.messages)
         ? parsed.messages
         : memoryDb.messages ?? [],
+      takedowns: Array.isArray(parsed.takedowns)
+        ? parsed.takedowns
+        : memoryDb.takedowns ?? [],
+      auditLogs: Array.isArray(parsed.auditLogs)
+        ? parsed.auditLogs
+        : memoryDb.auditLogs ?? [],
     };
   } catch {
     return memoryDb;
@@ -68,4 +108,20 @@ export async function writeServerDb(db: ServerDatabase): Promise<void> {
   } catch {
     // Filesystem is read-only on Cloudflare Workers; keep updated in memory
   }
+}
+
+export function createAuditEntry(
+  actor: string,
+  action: string,
+  targetId: string,
+  details: string
+): AuditLogEntry {
+  return {
+    id: `audit-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    actor,
+    action,
+    targetId,
+    details,
+    timestamp: new Date().toISOString(),
+  };
 }

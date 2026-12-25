@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CookieBanner } from "@/components/CookieBanner";
+import { SITE_URL } from "@/lib/site";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
@@ -18,30 +19,50 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://app.quantiqora.workers.dev"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Quantiqora | Your Complete Exam Preparation Hub",
+    default: "Quantiqora | AKTU PYQs, Notes, Quantum & Exam Preparation Hub",
     template: "%s | Quantiqora",
   },
   description:
-    "AKTU Previous Year Question Papers (PYQs), Quantum series solutions, unit-wise notes, syllabus, assignments, and solution videos — all in one place.",
+    "Free AKTU B.Tech Previous Year Question Papers (PYQs), Quantum series solutions, semester & unit-wise handwritten/typed notes, syllabus, assignments, and video solutions — all in one place.",
   keywords: [
     "Quantiqora",
+    "quantiqora.in",
     "AKTU PYQ",
     "AKTU Question Papers",
+    "AKTU Previous Year Question Papers",
     "AKTU Quantum PDF",
     "AKTU Notes",
-    "B.Tech Study Material",
-    "Important Questions AKTU",
+    "AKTU Syllabus PDF",
+    "AKTU B.Tech Study Material",
+    "AKTU Important Questions",
+    "AKTU Solved Papers",
+    "AKTU 1st Year Notes",
+    "AKTU CSE IT ECE ME Notes",
   ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  verification: {
+    google: "QAMH9qhQUJgA7GXqRMDvBfUmp2H8qk9wjCbUZVF5pIY",
+  },
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://app.quantiqora.workers.dev",
+    url: SITE_URL,
     siteName: "Quantiqora",
-    title: "Quantiqora | Your Complete Exam Preparation Hub",
+    title: "Quantiqora | AKTU PYQs, Notes, Quantum & Exam Preparation Hub",
     description:
-      "Free AKTU PYQs, Quantum solutions, handwritten & typed notes, important questions, and syllabus organized semester-wise.",
+      "Free AKTU PYQs, Quantum solutions, handwritten & typed notes, important questions, and syllabus organized semester-wise and branch-wise.",
     images: [
       {
         url: "/og-image.jpg",
@@ -53,9 +74,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Quantiqora | Your Complete Exam Preparation Hub",
+    title: "Quantiqora | AKTU PYQs, Notes, Quantum & Exam Preparation Hub",
     description:
-      "AKTU PYQs, Quantum solutions, notes, and exam prep resources in one place.",
+      "AKTU PYQs, Quantum solutions, unit-wise notes, and exam prep resources in one place.",
     images: ["/og-image.jpg"],
   },
 };

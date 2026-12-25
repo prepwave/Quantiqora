@@ -48,7 +48,7 @@ export function CookieBanner() {
 
   return (
     <aside
-      aria-label="Cookie and Privacy Notice"
+      aria-label="Essential Cookie and Storage Notice"
       className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-4xl rounded-2xl border border-border bg-surface p-4 shadow-xl sm:flex sm:items-center sm:justify-between sm:gap-4 sm:px-6"
     >
       <div className="flex items-start gap-3 text-xs leading-relaxed text-muted sm:text-sm">
@@ -58,8 +58,8 @@ export function CookieBanner() {
         />
         <p>
           Quantiqora uses only strictly essential cookies &amp; local storage
-          (theme &amp; admin security) with zero ad tracking, in compliance with
-          India&apos;s DPDP Act 2023.{" "}
+          (theme preference and admin session security). No ad trackers are
+          loaded.{" "}
           <Link
             href="/cookies"
             className="font-semibold text-primary underline"
@@ -82,7 +82,7 @@ export function CookieBanner() {
           onClick={handleAccept}
           className="rounded-xl bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary-hover sm:text-sm"
         >
-          Accept Essential
+          Acknowledge Notice
         </button>
       </div>
     </aside>

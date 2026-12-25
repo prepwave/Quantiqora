@@ -1,18 +1,33 @@
 import crypto from "crypto";
 import { cookies } from "next/headers";
 
-export const ADMIN_EMAIL = "prepwave.pushpendra@gmail.com";
+export const ADMIN_EMAIL = (
+  process.env.ADMIN_EMAIL || "prepwave.pushpendra@gmail.com"
+)
+  .trim()
+  .toLowerCase();
+
 export const ADMIN_COOKIE_NAME = "quantiqora_admin_session";
 
-function getAdminPassword(): string {
-  return process.env.ADMIN_PASSWORD || "pushpendraaktu@123";
+function getAdminPassword(): string | null {
+  const pwd = process.env.ADMIN_PASSWORD?.trim();
+  if (pwd) return pwd;
+  // Never ship a hardcoded fallback password in production
+  if (process.env.NODE_ENV === "production") return null;
+  return process.env.DEV_ADMIN_PASSWORD?.trim() || null;
 }
 
-function getSessionSecret(): string {
-  return (
-    process.env.ADMIN_SESSION_SECRET ||
-    "quantiqora-prepwave-pushpendra-hmac-secret-2026"
-  );
+function getSessionSecret(): string | null {
+  const secret = process.env.ADMIN_SESSION_SECRET?.trim();
+  if (secret && secret.length >= 16) return secret;
+  if (process.env.NODE_ENV === "production") return null;
+  // Ephemeral random secret for local development if env var is not set
+  return (globalThis as { __quantiqoraDevSecret?: string })
+    .__quantiqoraDevSecret ??= crypto.randomBytes(32).toString("hex");
+}
+
+export function isAdminAuthConfigured(): boolean {
+  return Boolean(getAdminPassword() && getSessionSecret());
 }
 
 function safeEqual(a: string, b: string): boolean {
@@ -22,15 +37,24 @@ function safeEqual(a: string, b: string): boolean {
   return crypto.timingSafeEqual(bufA, bufB);
 }
 
-export function verifyAdminCredentials(email: string, password: string): boolean {
+export function verifyAdminCredentials(
+  email: string,
+  password: string
+): boolean {
+  const configuredPassword = getAdminPassword();
+  if (!configuredPassword) return false;
+
   const normalizedEmail = email.trim().toLowerCase();
   if (normalizedEmail !== ADMIN_EMAIL) {
     return false;
   }
-  return safeEqual(password.trim(), getAdminPassword());
+  return safeEqual(password.trim(), configuredPassword);
 }
 
-export function createAdminSessionToken(email: string): string {
+export function createAdminSessionToken(email: string): string | null {
+  const secret = getSessionSecret();
+  if (!secret) return null;
+
   const payload = {
     email: email.trim().toLowerCase(),
     exp: Date.now() + 1000 * 60 * 60 * 24 * 7, // 7 days
@@ -39,7 +63,7 @@ export function createAdminSessionToken(email: string): string {
     "base64url"
   );
   const signature = crypto
-    .createHmac("sha256", getSessionSecret())
+    .createHmac("sha256", secret)
     .update(encodedPayload)
     .digest("base64url");
 
@@ -50,12 +74,15 @@ export function verifyAdminSessionToken(
   token?: string | null
 ): { email: string } | null {
   if (!token) return null;
+  const secret = getSessionSecret();
+  if (!secret) return null;
+
   const parts = token.split(".");
   if (parts.length !== 2) return null;
 
   const [encodedPayload, signature] = parts;
   const expectedSig = crypto
-    .createHmac("sha256", getSessionSecret())
+    .createHmac("sha256", secret)
     .update(encodedPayload)
     .digest("base64url");
 

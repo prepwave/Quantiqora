@@ -14,6 +14,15 @@ export type UnitOption =
   | "Unit 5"
   | "All Units";
 
+export type RightsStatus =
+  | "VERIFIED_PERMISSION"
+  | "OFFICIAL_PUBLIC_SOURCE"
+  | "OPEN_LICENSE"
+  | "USER_SUBMITTED_PERMISSION_PENDING"
+  | "UNKNOWN_RIGHTS"
+  | "TAKEDOWN_REQUESTED"
+  | "REMOVED";
+
 export interface SubjectItem {
   id: string;
   name: string;
@@ -50,6 +59,13 @@ export interface Resource {
   fileType: "PDF";
   dateAdded: string;
   featured: boolean;
+  /** Copyright & Rights Management metadata */
+  rightsStatus?: RightsStatus;
+  originalSource?: string;
+  copyrightOwner?: string;
+  licenseType?: string;
+  lastReviewedAt?: string;
+  takedownReason?: string;
 }
 
 export const CATEGORY_META: Record<

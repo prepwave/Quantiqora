@@ -122,8 +122,8 @@ export function Footer() {
             <Link href="/cookies" className="hover:text-primary hover:underline">
               Cookie Policy
             </Link>
-            <Link href="/contact" className="hover:text-primary hover:underline">
-              Grievance / Takedown
+            <Link href="/takedown" className="hover:text-primary hover:underline">
+              Copyright Takedown
             </Link>
           </div>
         </div>

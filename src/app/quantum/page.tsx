@@ -2,10 +2,18 @@ import type { Metadata } from "next";
 import { ResourcePageShell } from "@/components/ResourcePageShell";
 
 export const metadata: Metadata = {
-  title: "Quantum Solutions",
+  title: "AKTU Quantum Series & Unit-Wise Solutions PDF",
   description:
-    "AKTU Quantum series PDFs, unit-wise solved answers, and explanation-based exam preparation guides on Quantiqora.",
+    "AKTU Quantum series PDFs, unit-wise solved answers, and explanation-based exam preparation guides across all B.Tech semesters on Quantiqora.",
+  keywords: [
+    "AKTU Quantum PDF",
+    "AKTU Quantum Series Download",
+    "AKTU Quantum Solutions",
+    "B.Tech Quantum All Semesters",
+  ],
+  alternates: { canonical: "/quantum" },
   openGraph: {
+    url: "/quantum",
     title: "Quantum Solutions | Quantiqora",
     description:
       "Subject-wise and unit-wise AKTU Quantum book solutions and solved papers.",

@@ -2,10 +2,19 @@ import type { Metadata } from "next";
 import { ResourcePageShell } from "@/components/ResourcePageShell";
 
 export const metadata: Metadata = {
-  title: "AKTU Question Papers (PYQs)",
+  title: "AKTU Question Papers (PYQs) — Semester & Branch Wise PDF",
   description:
-    "Browse AKTU B.Tech previous year question papers (PYQs) by semester, branch, year, and subject code with PDF download and solution video links.",
+    "Browse and download AKTU B.Tech previous year question papers (PYQs) by semester (1–8), branch (CSE, IT, ECE, ME, CE), year, and subject code with solution videos.",
+  keywords: [
+    "AKTU Question Papers",
+    "AKTU PYQ PDF",
+    "AKTU B.Tech Previous Year Papers",
+    "AKTU Odd Even Sem Question Paper",
+    "AKTU Solved PYQ",
+  ],
+  alternates: { canonical: "/question-papers" },
   openGraph: {
+    url: "/question-papers",
     title: "AKTU Question Papers (PYQs) | Quantiqora",
     description:
       "Subject-wise and semester-wise AKTU previous year question papers with View & Download PDF support.",

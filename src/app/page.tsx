@@ -1,11 +1,46 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { HeroSection } from "@/components/HeroSection";
 import { HomeClientSections } from "@/components/HomeClientSections";
+import { SITE_URL } from "@/lib/site";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default function HomePage() {
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "Quantiqora",
+      url: SITE_URL,
+      description:
+        "Independent educational resource directory for AKTU PYQs, notes, syllabus, and study links.",
+      potentialAction: {
+        "@type": "SearchAction",
+        target: `${SITE_URL}/question-papers?q={search_term_string}`,
+        "query-input": "required name=search_term_string",
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: "Quantiqora",
+      url: SITE_URL,
+      logo: `${SITE_URL}/og-image.jpg`,
+    },
+  ];
+
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <HeroSection />
 
       <div className="mx-auto max-w-7xl space-y-16 px-4 py-12 sm:px-6 lg:px-8">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   BookPlus,
   Check,
@@ -9,11 +9,13 @@ import {
   Eye,
   EyeOff,
   FileUp,
+  History,
   Loader2,
   LogIn,
   LogOut,
   Mail,
   Plus,
+  Scale,
   Shield,
   Trash2,
   Video,
@@ -24,6 +26,7 @@ import {
   UNIT_OPTIONS,
   type Resource,
   type ResourceCategory,
+  type RightsStatus,
   type SubjectItem,
 } from "@/data/resources";
 import { parseGoogleDriveUrl } from "@/lib/drive";
@@ -32,12 +35,19 @@ import {
   addCustomSubject,
   deleteCustomResource,
   deleteCustomSubject,
+  refreshStore,
   useResources,
   useSubjects,
 } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
-type AdminTab = "subjects" | "upload" | "manage" | "inbox";
+type AdminTab =
+  | "subjects"
+  | "upload"
+  | "manage"
+  | "inbox"
+  | "rights"
+  | "audit";
 
 interface ContactMsg {
   id: string;
@@ -46,8 +56,43 @@ interface ContactMsg {
   type: string;
   subject: string;
   message: string;
+  driveUrl?: string;
+  copyrightDeclared?: boolean;
+  moderationStatus?: "PENDING_REVIEW" | "APPROVED" | "REJECTED";
   createdAt: string;
 }
+
+interface TakedownItem {
+  id: string;
+  claimantName: string;
+  claimantEmail: string;
+  organization?: string;
+  resourceIdOrTitle: string;
+  resourceUrl?: string;
+  reason: string;
+  evidenceUrl?: string;
+  status: "OPEN" | "REMOVED" | "DISMISSED";
+  createdAt: string;
+}
+
+interface AuditItem {
+  id: string;
+  actor: string;
+  action: string;
+  targetId: string;
+  details: string;
+  timestamp: string;
+}
+
+const RIGHTS_STATUS_OPTIONS: RightsStatus[] = [
+  "VERIFIED_PERMISSION",
+  "OFFICIAL_PUBLIC_SOURCE",
+  "OPEN_LICENSE",
+  "USER_SUBMITTED_PERMISSION_PENDING",
+  "UNKNOWN_RIGHTS",
+  "TAKEDOWN_REQUESTED",
+  "REMOVED",
+];
 
 export function AdminDashboard() {
   const [authChecked, setAuthChecked] = useState(false);
@@ -55,16 +100,15 @@ export function AdminDashboard() {
   const [adminEmail, setAdminEmail] = useState<string | null>(null);
 
   const subjects = useSubjects();
-  const resources = useResources();
+  const publicResources = useResources();
+  const [allAdminResources, setAllAdminResources] = useState<Resource[]>([]);
 
-  // Login form state
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState("");
   const [submittingAuth, setSubmittingAuth] = useState(false);
 
-  // Active tab
   const [activeTab, setActiveTab] = useState<AdminTab>("subjects");
   const [statusMessage, setStatusMessage] = useState("");
 
@@ -79,8 +123,7 @@ export function AdminDashboard() {
   // Unit-wise Resource upload form state
   const [selectedSubjectId, setSelectedSubjectId] = useState("");
   const [resTitle, setResTitle] = useState("");
-  const [resCategory, setResCategory] =
-    useState<ResourceCategory>("notes");
+  const [resCategory, setResCategory] = useState<ResourceCategory>("notes");
   const [resSubCategory, setResSubCategory] = useState("");
   const [resUnit, setResUnit] = useState<string>("Unit 1");
   const [resDescription, setResDescription] = useState("");
@@ -88,9 +131,48 @@ export function AdminDashboard() {
   const [resVideoUrl, setResVideoUrl] = useState("");
   const [resSolutionVideoUrl, setResSolutionVideoUrl] = useState("");
   const [resFeatured, setResFeatured] = useState(false);
+  const [resRightsStatus, setResRightsStatus] = useState<RightsStatus>(
+    "USER_SUBMITTED_PERMISSION_PENDING"
+  );
+  const [resOriginalSource, setResOriginalSource] = useState("");
+  const [resCopyrightOwner, setResCopyrightOwner] = useState("");
 
   const [copied, setCopied] = useState(false);
   const [inboxMessages, setInboxMessages] = useState<ContactMsg[]>([]);
+  const [takedowns, setTakedowns] = useState<TakedownItem[]>([]);
+  const [auditLogs, setAuditLogs] = useState<AuditItem[]>([]);
+  const [rightsFilter, setRightsFilter] = useState<RightsStatus | "all">(
+    "UNKNOWN_RIGHTS"
+  );
+
+  const loadAdminData = async () => {
+    try {
+      const [msgRes, tdRes, resAll] = await Promise.all([
+        fetch("/api/contact", { cache: "no-store" }),
+        fetch("/api/takedown", { cache: "no-store" }),
+        fetch("/api/resources?includeAll=1", { cache: "no-store" }),
+      ]);
+
+      if (msgRes.ok) {
+        const m = (await msgRes.json()) as { messages?: ContactMsg[] };
+        if (m.messages) setInboxMessages(m.messages);
+      }
+      if (tdRes.ok) {
+        const t = (await tdRes.json()) as { takedowns?: TakedownItem[] };
+        if (t.takedowns) setTakedowns(t.takedowns);
+      }
+      if (resAll.ok) {
+        const r = (await resAll.json()) as {
+          resources?: Resource[];
+          auditLogs?: AuditItem[];
+        };
+        if (r.resources) setAllAdminResources(r.resources);
+        if (r.auditLogs) setAuditLogs(r.auditLogs);
+      }
+    } catch {
+      // Ignore transient errors
+    }
+  };
 
   useEffect(() => {
     let active = true;
@@ -103,12 +185,7 @@ export function AdminDashboard() {
         setAdminEmail(data.email ?? null);
         setAuthChecked(true);
         if (authed) {
-          fetch("/api/contact", { cache: "no-store" })
-            .then((r) => (r.ok ? r.json() : null))
-            .then((m: { messages?: ContactMsg[] } | null) => {
-              if (active && m?.messages) setInboxMessages(m.messages);
-            })
-            .catch(() => {});
+          void loadAdminData();
         }
       })
       .catch(() => {
@@ -121,6 +198,16 @@ export function AdminDashboard() {
       active = false;
     };
   }, []);
+
+  const resources =
+    allAdminResources.length > 0 ? allAdminResources : publicResources;
+
+  const filteredRightsResources = useMemo(() => {
+    if (rightsFilter === "all") return resources.slice(0, 50);
+    return resources
+      .filter((r) => (r.rightsStatus || "UNKNOWN_RIGHTS") === rightsFilter)
+      .slice(0, 50);
+  }, [resources, rightsFilter]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -153,6 +240,7 @@ export function AdminDashboard() {
       setIsAuthenticated(true);
       setAdminEmail(data.email ?? email.trim());
       setPassword("");
+      void loadAdminData();
     } catch {
       setAuthError("Unable to reach authentication server. Please retry.");
     } finally {
@@ -195,6 +283,7 @@ export function AdminDashboard() {
     setSubName("");
     setSubCode("");
     showNotice(`Subject "${newSubject.name} (${newSubject.code})" added.`);
+    void loadAdminData();
   };
 
   const handleAddResource = async (e: React.FormEvent) => {
@@ -231,6 +320,10 @@ export function AdminDashboard() {
       fileType: "PDF",
       dateAdded: new Date().toISOString().slice(0, 10),
       featured: resFeatured,
+      rightsStatus: resRightsStatus,
+      originalSource: resOriginalSource.trim() || "Admin entry",
+      copyrightOwner: resCopyrightOwner.trim() || undefined,
+      lastReviewedAt: new Date().toISOString().slice(0, 10),
     };
 
     const ok = await addCustomResource(newResource);
@@ -245,10 +338,55 @@ export function AdminDashboard() {
     setResVideoUrl("");
     setResSolutionVideoUrl("");
     setResSubCategory("");
+    setResOriginalSource("");
+    setResCopyrightOwner("");
     setResFeatured(false);
     showNotice(
-      `Added "${newResource.title}" (${newResource.unit}) to ${newResource.subject}.`
+      `Added "${newResource.title}" (${newResource.unit}) with status ${resRightsStatus}.`
     );
+    void loadAdminData();
+  };
+
+  const handleUpdateRights = async (id: string, rightsStatus: RightsStatus) => {
+    const res = await fetch("/api/resources", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, rightsStatus }),
+    });
+    if (res.ok) {
+      showNotice(`Updated resource rights status to ${rightsStatus}.`);
+      await Promise.all([loadAdminData(), refreshStore()]);
+    }
+  };
+
+  const handleModerateSubmission = async (
+    id: string,
+    moderationStatus: "APPROVED" | "REJECTED"
+  ) => {
+    const res = await fetch("/api/contact", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, moderationStatus }),
+    });
+    if (res.ok) {
+      showNotice(`Submission marked as ${moderationStatus}.`);
+      void loadAdminData();
+    }
+  };
+
+  const handleReviewTakedown = async (
+    id: string,
+    status: "REMOVED" | "DISMISSED"
+  ) => {
+    const res = await fetch("/api/takedown", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, status }),
+    });
+    if (res.ok) {
+      showNotice(`Takedown complaint marked as ${status}.`);
+      void loadAdminData();
+    }
   };
 
   const generateTypeScriptExport = () => {
@@ -308,9 +446,7 @@ export function AdminDashboard() {
             <h1 className="text-xl font-extrabold text-foreground">
               Admin Login
             </h1>
-            <p className="text-xs text-muted">
-              Authorized admin access only
-            </p>
+            <p className="text-xs text-muted">Authorized admin access only</p>
           </div>
         </div>
 
@@ -392,7 +528,6 @@ export function AdminDashboard() {
 
   return (
     <div className="space-y-6">
-      {/* Header Bar */}
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-surface p-5">
         <div>
           <h1 className="text-2xl font-extrabold text-foreground">
@@ -422,7 +557,6 @@ export function AdminDashboard() {
         </div>
       )}
 
-      {/* Tabs */}
       <div className="flex flex-wrap gap-2 border-b border-border pb-3">
         <button
           type="button"
@@ -435,7 +569,7 @@ export function AdminDashboard() {
           )}
         >
           <BookPlus className="h-4 w-4" aria-hidden="true" />
-          1. Add Subjects ({subjects.length})
+          1. Subjects ({subjects.length})
         </button>
         <button
           type="button"
@@ -448,7 +582,7 @@ export function AdminDashboard() {
           )}
         >
           <FileUp className="h-4 w-4" aria-hidden="true" />
-          2. Upload Unit-wise PDF &amp; Videos
+          2. Upload PDF &amp; Videos
         </button>
         <button
           type="button"
@@ -474,11 +608,36 @@ export function AdminDashboard() {
           )}
         >
           <Mail className="h-4 w-4" aria-hidden="true" />
-          4. Inbox Messages ({inboxMessages.length})
+          4. Inbox ({inboxMessages.length})
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab("rights")}
+          className={cn(
+            "inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors",
+            activeTab === "rights"
+              ? "bg-primary text-primary-foreground"
+              : "border border-border bg-surface text-foreground hover:bg-secondary"
+          )}
+        >
+          <Scale className="h-4 w-4" aria-hidden="true" />
+          5. Rights &amp; Takedowns ({takedowns.length})
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab("audit")}
+          className={cn(
+            "inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors",
+            activeTab === "audit"
+              ? "bg-primary text-primary-foreground"
+              : "border border-border bg-surface text-foreground hover:bg-secondary"
+          )}
+        >
+          <History className="h-4 w-4" aria-hidden="true" />
+          6. Audit Logs ({auditLogs.length})
         </button>
       </div>
 
-      {/* Tab 1: Add Subjects */}
       {activeTab === "subjects" && (
         <div className="grid gap-6 lg:grid-cols-2">
           <form
@@ -488,7 +647,6 @@ export function AdminDashboard() {
             <h2 className="text-lg font-bold text-foreground">
               Add New Subject
             </h2>
-
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">
                 <label
@@ -507,7 +665,6 @@ export function AdminDashboard() {
                   className="h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground focus:border-primary focus:outline-none"
                 />
               </div>
-
               <div>
                 <label
                   htmlFor="sub-code"
@@ -525,7 +682,6 @@ export function AdminDashboard() {
                   className="h-10 w-full rounded-xl border border-border bg-background px-3 font-mono text-sm text-foreground focus:border-primary focus:outline-none"
                 />
               </div>
-
               <div>
                 <label
                   htmlFor="sub-course"
@@ -538,11 +694,9 @@ export function AdminDashboard() {
                   type="text"
                   value={subCourse}
                   onChange={(e) => setSubCourse(e.target.value)}
-                  placeholder="B.Tech"
                   className="h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground focus:border-primary focus:outline-none"
                 />
               </div>
-
               <div>
                 <label
                   htmlFor="sub-branch"
@@ -565,7 +719,6 @@ export function AdminDashboard() {
                   ))}
                 </select>
               </div>
-
               <div>
                 <label
                   htmlFor="sub-sem"
@@ -590,7 +743,6 @@ export function AdminDashboard() {
                   ))}
                 </select>
               </div>
-
               <div>
                 <label
                   htmlFor="sub-year"
@@ -609,10 +761,9 @@ export function AdminDashboard() {
                 />
               </div>
             </div>
-
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
+              className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary-hover"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               Save Subject
@@ -623,67 +774,46 @@ export function AdminDashboard() {
             <h2 className="mb-4 text-lg font-bold text-foreground">
               Added Subjects ({subjects.length})
             </h2>
-            {subjects.length === 0 ? (
-              <p className="text-sm text-muted">
-                No subjects added yet. Use the form on the left to add your
-                first subject.
-              </p>
-            ) : (
-              <ul className="space-y-2.5">
-                {subjects.map((sub) => (
-                  <li
-                    key={sub.id}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-border bg-surface-elevated px-4 py-3"
+            <ul className="max-h-96 space-y-2.5 overflow-y-auto">
+              {subjects.slice(0, 40).map((sub) => (
+                <li
+                  key={sub.id}
+                  className="flex items-center justify-between gap-3 rounded-xl border border-border bg-surface-elevated px-4 py-3"
+                >
+                  <div>
+                    <p className="text-sm font-bold text-foreground">
+                      {sub.name}{" "}
+                      <span className="font-mono text-xs text-primary">
+                        ({sub.code})
+                      </span>
+                    </p>
+                    <p className="text-xs text-muted">
+                      {sub.course} &bull; {sub.branch} &bull; Sem {sub.semester}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => void deleteCustomSubject(sub.id)}
+                    aria-label={`Delete ${sub.name}`}
+                    className="rounded-lg p-1.5 text-muted hover:bg-red-500/10 hover:text-red-600"
                   >
-                    <div>
-                      <p className="text-sm font-bold text-foreground">
-                        {sub.name}{" "}
-                        <span className="font-mono text-xs text-primary">
-                          ({sub.code})
-                        </span>
-                      </p>
-                      <p className="text-xs text-muted">
-                        {sub.course} &bull; {sub.branch} &bull; Sem{" "}
-                        {sub.semester} &bull; {sub.year}
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => void deleteCustomSubject(sub.id)}
-                      aria-label={`Delete ${sub.name}`}
-                      className="rounded-lg p-1.5 text-muted transition-colors hover:bg-red-500/10 hover:text-red-600"
-                    >
-                      <Trash2 className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
+                    <Trash2 className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       )}
 
-      {/* Tab 2: Upload Unit-wise Content & Videos */}
       {activeTab === "upload" && (
         <form
           onSubmit={handleAddResource}
           className="space-y-5 rounded-2xl border border-border bg-surface p-6"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-lg font-bold text-foreground">
-              Add Unit-wise PDF &amp; Video Links
-            </h2>
-            {subjects.length === 0 && (
-              <button
-                type="button"
-                onClick={() => setActiveTab("subjects")}
-                className="text-xs font-semibold text-primary underline"
-              >
-                + Add a Subject First
-              </button>
-            )}
-          </div>
-
+          <h2 className="text-lg font-bold text-foreground">
+            Add Unit-wise PDF, Video Links &amp; Rights Metadata
+          </h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <div>
               <label
@@ -699,15 +829,11 @@ export function AdminDashboard() {
                 onChange={(e) => setSelectedSubjectId(e.target.value)}
                 className="h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground focus:border-primary focus:outline-none"
               >
-                {subjects.length === 0 ? (
-                  <option value="">No subjects yet — add one first</option>
-                ) : (
-                  subjects.map((sub) => (
-                    <option key={sub.id} value={sub.id}>
-                      {sub.code} — {sub.name} (Sem {sub.semester})
-                    </option>
-                  ))
-                )}
+                {subjects.map((sub) => (
+                  <option key={sub.id} value={sub.id}>
+                    {sub.code} — {sub.name} (Sem {sub.semester})
+                  </option>
+                ))}
               </select>
             </div>
 
@@ -770,7 +896,64 @@ export function AdminDashboard() {
                 required
                 value={resTitle}
                 onChange={(e) => setResTitle(e.target.value)}
-                placeholder="e.g. DBMS Unit 1 Handwritten Notes — ER Model & Relational Algebra"
+                placeholder="e.g. DBMS Unit 1 Handwritten Notes"
+                className="h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground focus:border-primary focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="res-rights"
+                className="mb-1 block text-xs font-semibold uppercase text-muted"
+              >
+                Rights Status *
+              </label>
+              <select
+                id="res-rights"
+                value={resRightsStatus}
+                onChange={(e) =>
+                  setResRightsStatus(e.target.value as RightsStatus)
+                }
+                className="h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground focus:border-primary focus:outline-none"
+              >
+                {RIGHTS_STATUS_OPTIONS.map((st) => (
+                  <option key={st} value={st}>
+                    {st}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label
+                htmlFor="res-source"
+                className="mb-1 block text-xs font-semibold uppercase text-muted"
+              >
+                Original Creator / Source
+              </label>
+              <input
+                id="res-source"
+                type="text"
+                value={resOriginalSource}
+                onChange={(e) => setResOriginalSource(e.target.value)}
+                placeholder="e.g. Official AKTU Portal / Author Name"
+                className="h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground focus:border-primary focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="res-owner"
+                className="mb-1 block text-xs font-semibold uppercase text-muted"
+              >
+                Copyright Owner (if known)
+              </label>
+              <input
+                id="res-owner"
+                type="text"
+                value={resCopyrightOwner}
+                onChange={(e) => setResCopyrightOwner(e.target.value)}
+                placeholder="e.g. Author / University / Unknown"
                 className="h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground focus:border-primary focus:outline-none"
               />
             </div>
@@ -787,7 +970,7 @@ export function AdminDashboard() {
                 type="text"
                 value={resSubCategory}
                 onChange={(e) => setResSubCategory(e.target.value)}
-                placeholder="Handwritten / Typed / Solved Paper"
+                placeholder="Handwritten / Typed"
                 className="h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground focus:border-primary focus:outline-none"
               />
             </div>
@@ -804,7 +987,7 @@ export function AdminDashboard() {
                 type="url"
                 value={resFileUrl}
                 onChange={(e) => setResFileUrl(e.target.value)}
-                placeholder="https://drive.google.com/file/d/YOUR_FILE_ID/view"
+                placeholder="https://drive.google.com/file/d/..."
                 className="h-10 w-full rounded-xl border border-border bg-background px-3 font-mono text-sm text-foreground focus:border-primary focus:outline-none"
               />
               {resFileUrl.trim() && (
@@ -815,7 +998,7 @@ export function AdminDashboard() {
                   )}
                 >
                   {driveCheck.isValid
-                    ? `Valid Google Drive File ID detected: ${driveCheck.fileId}`
+                    ? `Valid Google Drive ID detected: ${driveCheck.fileId}`
                     : driveCheck.reason}
                 </p>
               )}
@@ -826,7 +1009,7 @@ export function AdminDashboard() {
                 htmlFor="res-video-url"
                 className="mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase text-muted"
               >
-                <Video className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                <Video className="h-3.5 w-3.5 text-primary" />
                 Unit YouTube Video Link
               </label>
               <input
@@ -844,7 +1027,7 @@ export function AdminDashboard() {
                 htmlFor="res-sol-video-url"
                 className="mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase text-muted"
               >
-                <Video className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                <Video className="h-3.5 w-3.5 text-accent" />
                 Solution Video Link (Optional)
               </label>
               <input
@@ -881,7 +1064,7 @@ export function AdminDashboard() {
                 rows={2}
                 value={resDescription}
                 onChange={(e) => setResDescription(e.target.value)}
-                placeholder="Topics covered in this unit..."
+                placeholder="Topics covered..."
                 className="w-full rounded-xl border border-border bg-background p-3 text-sm text-foreground focus:border-primary focus:outline-none"
               />
             </div>
@@ -890,39 +1073,27 @@ export function AdminDashboard() {
           <button
             type="submit"
             disabled={subjects.length === 0}
-            className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary-hover disabled:opacity-50"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
-            Publish Unit Resource
+            Save Resource
           </button>
         </form>
       )}
 
-      {/* Tab 3: Manage & Export */}
       {activeTab === "manage" && (
         <div className="space-y-5 rounded-2xl border border-border bg-surface p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 className="text-lg font-bold text-foreground">
-                Published Resources ({resources.length})
-              </h2>
-              <p className="text-xs text-muted">
-                Saved on backend (<code className="font-mono">data/db.json</code>
-                ). Export to backup or commit to{" "}
-                <code className="font-mono">src/data/resources.ts</code>.
-              </p>
-            </div>
+            <h2 className="text-lg font-bold text-foreground">
+              Catalog ({resources.length} total, showing latest 50)
+            </h2>
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={handleCopyExport}
                 className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface-elevated px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-secondary"
               >
-                {copied ? (
-                  <Check className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-                ) : (
-                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                )}
+                {copied ? <Check className="h-3.5 w-3.5 text-primary" /> : <Copy className="h-3.5 w-3.5" />}
                 {copied ? "Copied TS Data" : "Copy TypeScript Data"}
               </button>
               <button
@@ -930,64 +1101,46 @@ export function AdminDashboard() {
                 onClick={handleDownloadJson}
                 className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-3.5 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary-hover"
               >
-                <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                <Download className="h-3.5 w-3.5" />
                 Download JSON
               </button>
             </div>
           </div>
 
-          {resources.length === 0 ? (
-            <p className="text-sm text-muted">
-              No resources uploaded yet. Switch to &ldquo;Upload Unit-wise PDF &amp;
-              Videos&rdquo; to add content.
-            </p>
-          ) : (
-            <div className="space-y-2.5">
-              {resources.map((item) => (
-                <div
-                  key={item.id}
-                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface-elevated px-4 py-3"
-                >
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-bold text-foreground">
-                      {item.title}
-                    </p>
-                    <p className="text-xs text-muted">
-                      {item.subjectCode} &bull; {item.subject} &bull;{" "}
-                      {item.unit || "All Units"} &bull;{" "}
-                      {CATEGORY_META[item.category].shortLabel}
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => void deleteCustomResource(item.id)}
-                    aria-label={`Delete ${item.title}`}
-                    className="rounded-lg p-1.5 text-muted transition-colors hover:bg-red-500/10 hover:text-red-600"
-                  >
-                    <Trash2 className="h-4 w-4" aria-hidden="true" />
-                  </button>
+          <div className="max-h-96 space-y-2.5 overflow-y-auto">
+            {resources.slice(0, 50).map((item) => (
+              <div
+                key={item.id}
+                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface-elevated px-4 py-3"
+              >
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-bold text-foreground">
+                    {item.title}
+                  </p>
+                  <p className="text-xs text-muted">
+                    {item.subjectCode} &bull; {item.subject} &bull;{" "}
+                    {item.rightsStatus || "UNKNOWN_RIGHTS"}
+                  </p>
                 </div>
-              ))}
-            </div>
-          )}
+                <button
+                  type="button"
+                  onClick={() => void deleteCustomResource(item.id)}
+                  aria-label={`Delete ${item.title}`}
+                  className="rounded-lg p-1.5 text-muted hover:bg-red-500/10 hover:text-red-600"
+                >
+                  <Trash2 className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+            ))}
+          </div>
         </div>
       )}
 
-      {/* Tab 4: Inbox Messages */}
       {activeTab === "inbox" && (
         <div className="space-y-4 rounded-2xl border border-border bg-surface p-6">
-          <div>
-            <h2 className="text-lg font-bold text-foreground">
-              Contact &amp; Resource Submissions ({inboxMessages.length})
-            </h2>
-            <p className="text-xs text-muted">
-              Messages submitted via /contact. Add{" "}
-              <code className="font-mono">WEB3FORMS_ACCESS_KEY</code> or{" "}
-              <code className="font-mono">RESEND_API_KEY</code> in Cloudflare
-              Worker Variables to also forward every submission directly to your
-              Gmail inbox.
-            </p>
-          </div>
+          <h2 className="text-lg font-bold text-foreground">
+            Contact &amp; Contribution Moderation ({inboxMessages.length})
+          </h2>
           {inboxMessages.length === 0 ? (
             <p className="text-sm text-muted">No contact messages yet.</p>
           ) : (
@@ -1004,16 +1157,199 @@ export function AdminDashboard() {
                         ({msg.email})
                       </span>
                     </p>
-                    <span className="rounded-md bg-secondary px-2 py-0.5 text-xs font-semibold text-secondary-foreground">
-                      {msg.type}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      {msg.moderationStatus && (
+                        <span className="rounded-md bg-accent/20 px-2 py-0.5 text-xs font-semibold">
+                          {msg.moderationStatus}
+                        </span>
+                      )}
+                      <span className="rounded-md bg-secondary px-2 py-0.5 text-xs font-semibold text-secondary-foreground">
+                        {msg.type}
+                      </span>
+                    </div>
                   </div>
                   <p className="mt-1 text-xs font-semibold text-primary">
                     {msg.subject}
                   </p>
+                  {msg.driveUrl && (
+                    <p className="mt-1 font-mono text-xs text-muted">
+                      Drive: {msg.driveUrl}
+                    </p>
+                  )}
                   <p className="mt-2 whitespace-pre-wrap text-sm text-muted">
                     {msg.message}
                   </p>
+                  {msg.moderationStatus && (
+                    <div className="mt-3 flex gap-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          void handleModerateSubmission(msg.id, "APPROVED")
+                        }
+                        className="rounded-lg bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground"
+                      >
+                        Approve for Upload
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          void handleModerateSubmission(msg.id, "REJECTED")
+                        }
+                        className="rounded-lg border border-border px-3 py-1 text-xs font-semibold text-foreground"
+                      >
+                        Reject
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {activeTab === "rights" && (
+        <div className="space-y-6">
+          {/* Open Takedown Complaints */}
+          <div className="rounded-2xl border border-border bg-surface p-6">
+            <h2 className="mb-3 text-lg font-bold text-foreground">
+              Copyright Takedown Complaints ({takedowns.length})
+            </h2>
+            {takedowns.length === 0 ? (
+              <p className="text-sm text-muted">
+                No copyright takedown complaints submitted.
+              </p>
+            ) : (
+              <div className="space-y-3">
+                {takedowns.map((td) => (
+                  <div
+                    key={td.id}
+                    className="rounded-xl border border-border bg-surface-elevated p-4"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-sm font-bold text-foreground">
+                        {td.resourceIdOrTitle}
+                      </p>
+                      <span className="rounded-md bg-secondary px-2 py-0.5 text-xs font-semibold">
+                        {td.status}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs text-muted">
+                      Claimant: {td.claimantName} ({td.claimantEmail})
+                      {td.organization ? ` • ${td.organization}` : ""}
+                    </p>
+                    <p className="mt-2 text-sm text-muted">{td.reason}</p>
+                    {td.status === "OPEN" && (
+                      <div className="mt-3 flex gap-2">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            void handleReviewTakedown(td.id, "REMOVED")
+                          }
+                          className="rounded-lg bg-red-600 px-3 py-1 text-xs font-semibold text-white"
+                        >
+                          Confirm Removal
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            void handleReviewTakedown(td.id, "DISMISSED")
+                          }
+                          className="rounded-lg border border-border px-3 py-1 text-xs font-semibold text-foreground"
+                        >
+                          Dismiss
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Resource Rights Review */}
+          <div className="rounded-2xl border border-border bg-surface p-6">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+              <h2 className="text-lg font-bold text-foreground">
+                Resource Rights Review
+              </h2>
+              <select
+                aria-label="Filter by rights status"
+                value={rightsFilter}
+                onChange={(e) =>
+                  setRightsFilter(e.target.value as RightsStatus | "all")
+                }
+                className="h-9 rounded-xl border border-border bg-background px-3 text-xs font-semibold text-foreground"
+              >
+                <option value="all">All Statuses</option>
+                {RIGHTS_STATUS_OPTIONS.map((st) => (
+                  <option key={st} value={st}>
+                    {st}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="max-h-96 space-y-2.5 overflow-y-auto">
+              {filteredRightsResources.map((r) => (
+                <div
+                  key={r.id}
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface-elevated px-4 py-3"
+                >
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-bold text-foreground">
+                      {r.title}
+                    </p>
+                    <p className="text-xs text-muted">
+                      {r.subjectCode} &bull; {r.rightsStatus || "UNKNOWN_RIGHTS"}
+                    </p>
+                  </div>
+                  <select
+                    aria-label={`Change rights status for ${r.title}`}
+                    value={r.rightsStatus || "UNKNOWN_RIGHTS"}
+                    onChange={(e) =>
+                      void handleUpdateRights(
+                        r.id,
+                        e.target.value as RightsStatus
+                      )
+                    }
+                    className="h-8 rounded-lg border border-border bg-background px-2 text-xs text-foreground"
+                  >
+                    {RIGHTS_STATUS_OPTIONS.map((st) => (
+                      <option key={st} value={st}>
+                        {st}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {activeTab === "audit" && (
+        <div className="rounded-2xl border border-border bg-surface p-6">
+          <h2 className="mb-4 text-lg font-bold text-foreground">
+            Admin &amp; Compliance Audit Logs ({auditLogs.length})
+          </h2>
+          {auditLogs.length === 0 ? (
+            <p className="text-sm text-muted">No audit events recorded yet.</p>
+          ) : (
+            <div className="max-h-96 space-y-2 overflow-y-auto">
+              {auditLogs.map((log) => (
+                <div
+                  key={log.id}
+                  className="rounded-xl border border-border bg-surface-elevated px-4 py-2.5 text-xs"
+                >
+                  <div className="flex flex-wrap justify-between gap-2 font-semibold text-foreground">
+                    <span>
+                      {log.action} &bull; {log.actor}
+                    </span>
+                    <span className="font-mono text-muted">
+                      {log.timestamp}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-muted">{log.details}</p>
                 </div>
               ))}
             </div>

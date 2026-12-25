@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   title: "About Quantiqora",
   description:
     "Learn about Quantiqora — our mission to organize AKTU PYQs, Quantum solutions, notes, syllabus, and solution videos in one clean, student-first hub.",
+  alternates: { canonical: "/about" },
   openGraph: {
     title: "About Quantiqora | Your Complete Exam Preparation Hub",
     description:

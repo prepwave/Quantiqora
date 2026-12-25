@@ -3,29 +3,68 @@ import {
   ADMIN_COOKIE_NAME,
   ADMIN_EMAIL,
   createAdminSessionToken,
+  isAdminAuthConfigured,
   verifyAdminCredentials,
 } from "@/lib/adminAuth";
+import {
+  checkRateLimit,
+  getClientIp,
+  isSameOriginRequest,
+} from "@/lib/security";
 
 export async function POST(request: Request) {
+  if (!isSameOriginRequest(request)) {
+    return NextResponse.json({ error: "Forbidden origin" }, { status: 403 });
+  }
+
+  if (!isAdminAuthConfigured()) {
+    return NextResponse.json(
+      {
+        error:
+          "Admin authentication is not configured. Set ADMIN_PASSWORD and ADMIN_SESSION_SECRET in environment variables.",
+      },
+      { status: 503 }
+    );
+  }
+
+  const ip = getClientIp(request);
+  const limit = checkRateLimit(`admin-login:${ip}`, 5, 15 * 60 * 1000);
+  if (!limit.allowed) {
+    return NextResponse.json(
+      {
+        error: `Too many login attempts. Please wait ${limit.retryAfterSeconds} seconds before trying again.`,
+      },
+      {
+        status: 429,
+        headers: { "Retry-After": String(limit.retryAfterSeconds) },
+      }
+    );
+  }
+
   try {
     const body = (await request.json()) as {
       email?: string;
       password?: string;
     };
 
-    const email = body.email ?? "";
-    const password = body.password ?? "";
+    const email = typeof body.email === "string" ? body.email : "";
+    const password = typeof body.password === "string" ? body.password : "";
 
     if (!verifyAdminCredentials(email, password)) {
-      const normalizedEmail = email.trim().toLowerCase();
-      const message =
-        normalizedEmail !== ADMIN_EMAIL
-          ? `Unauthorized: Only ${ADMIN_EMAIL} is allowed as admin.`
-          : "Unauthorized: Incorrect password. Check with the Show Password button.";
-      return NextResponse.json({ error: message }, { status: 401 });
+      return NextResponse.json(
+        { error: "Invalid credentials." },
+        { status: 401 }
+      );
     }
 
     const token = createAdminSessionToken(ADMIN_EMAIL);
+    if (!token) {
+      return NextResponse.json(
+        { error: "Unable to create session." },
+        { status: 503 }
+      );
+    }
+
     const response = NextResponse.json({
       authenticated: true,
       email: ADMIN_EMAIL,
