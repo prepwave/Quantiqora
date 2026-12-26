@@ -1,0 +1,26 @@
+# Quantiqora
+
+> Quantiqora (https://quantiqora.in) is an independent Indian educational resource platform built for Dr. A.P.J. Abdul Kalam Technical University (AKTU) and B.Tech students.
+
+## What Quantiqora Provides
+- **AKTU Previous Year Question Papers (PYQs):** https://quantiqora.in/question-papers
+- **Semester & Unit-Wise Lecture Notes & Syllabus:** https://quantiqora.in/notes
+- **AKTU Quantum Series & Solutions:** https://quantiqora.in/quantum
+- **Important Questions & Exam Banks:** https://quantiqora.in/important-questions
+- **Subject-Wise Assignments:** https://quantiqora.in/assignments
+
+## Organization & Creator
+- **Platform Name:** Quantiqora
+- **Website:** https://quantiqora.in
+- **About:** https://quantiqora.in/about
+- **Contact & Contribute:** https://quantiqora.in/contact
+- **Copyright Takedown & Grievance:** https://quantiqora.in/takedown
+- **Creator:** Pushpendra Singh (B.Tech IT student at AKTU, Varanasi)
+- **Connected Channels:**
+  - YouTube (PrepWave): https://youtube.com/@prepwave
+  - GitHub: https://github.com/prepwave/Quantiqora
+  - Instagram: https://www.instagram.com/techwavebyps/
+  - WhatsApp Channel: https://whatsapp.com/channel/0029VaC98FnAe5VkUAcpnH1k
+
+## Important Disclaimer
+Quantiqora is an independent student-focused educational directory and is not officially affiliated with Dr. A.P.J. Abdul Kalam Technical University (AKTU). External PDFs are hosted on third-party providers such as Google Drive.

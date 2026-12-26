@@ -17,9 +17,10 @@ export default function HomePage() {
       "@context": "https://schema.org",
       "@type": "WebSite",
       name: "Quantiqora",
+      alternateName: ["Quantiqora AKTU", "Quantiqora Exam Hub"],
       url: SITE_URL,
       description:
-        "Independent educational resource directory for AKTU PYQs, notes, syllabus, and study links.",
+        "Quantiqora (quantiqora.in) is an independent educational resource hub for AKTU B.Tech students offering previous year question papers (PYQs), unit-wise notes, syllabus, Quantum solutions, and assignments.",
       potentialAction: {
         "@type": "SearchAction",
         target: `${SITE_URL}/question-papers?q={search_term_string}`,
@@ -32,6 +33,44 @@ export default function HomePage() {
       name: "Quantiqora",
       url: SITE_URL,
       logo: `${SITE_URL}/og-image.jpg`,
+      description:
+        "Quantiqora is an independent Indian EdTech study resource directory for AKTU B.Tech PYQs, notes, syllabus, and exam preparation.",
+      sameAs: [
+        "https://github.com/prepwave/Quantiqora",
+        "https://youtube.com/@prepwave",
+        "https://www.instagram.com/techwavebyps/",
+        "https://whatsapp.com/channel/0029VaC98FnAe5VkUAcpnH1k",
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "What is Quantiqora?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Quantiqora (quantiqora.in) is a free, independent educational resource hub for AKTU (Dr. A.P.J. Abdul Kalam Technical University) B.Tech students, organizing previous year question papers (PYQs), unit-wise notes, syllabus PDFs, Quantum solutions, important questions, and assignments in one place.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Is Quantiqora free for AKTU students?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes. Quantiqora provides free access to indexed study material links, semester-wise PYQs, notes, and video solution references without requiring user registration.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Is Quantiqora an official AKTU website?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "No. Quantiqora is an independent student-built educational resource directory and is not officially affiliated with Dr. A.P.J. Abdul Kalam Technical University (AKTU).",
+          },
+        },
+      ],
     },
   ];
 
@@ -45,6 +84,95 @@ export default function HomePage() {
 
       <div className="mx-auto max-w-7xl space-y-16 px-4 py-12 sm:px-6 lg:px-8">
         <HomeClientSections />
+
+        {/* Brand Entity & FAQ Section for Search & AI Clarity */}
+        <section
+          aria-labelledby="about-quantiqora-heading"
+          className="rounded-3xl border border-border bg-card p-6 sm:p-8"
+        >
+          <div className="max-w-3xl space-y-3">
+            <h2
+              id="about-quantiqora-heading"
+              className="text-xl font-extrabold tracking-tight text-foreground sm:text-2xl"
+            >
+              What is Quantiqora?
+            </h2>
+            <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+              <strong className="text-foreground">Quantiqora</strong> (
+              <span className="font-mono text-foreground">quantiqora.in</span>) is
+              an independent Indian educational resource platform built for{" "}
+              <strong className="text-foreground">
+                AKTU (Dr. A.P.J. Abdul Kalam Technical University)
+              </strong>{" "}
+              and B.Tech students. Instead of searching across scattered links,
+              students can browse semester-wise and branch-wise{" "}
+              <Link
+                href="/question-papers"
+                className="font-semibold text-primary underline-offset-4 hover:underline"
+              >
+                Previous Year Question Papers (PYQs)
+              </Link>
+              ,{" "}
+              <Link
+                href="/notes"
+                className="font-semibold text-primary underline-offset-4 hover:underline"
+              >
+                unit-wise notes &amp; syllabus
+              </Link>
+              ,{" "}
+              <Link
+                href="/quantum"
+                className="font-semibold text-primary underline-offset-4 hover:underline"
+              >
+                Quantum solutions
+              </Link>
+              ,{" "}
+              <Link
+                href="/important-questions"
+                className="font-semibold text-primary underline-offset-4 hover:underline"
+              >
+                important questions
+              </Link>
+              , and{" "}
+              <Link
+                href="/assignments"
+                className="font-semibold text-primary underline-offset-4 hover:underline"
+              >
+                assignments
+              </Link>{" "}
+              in one organized hub.
+            </p>
+          </div>
+          <dl className="mt-6 grid gap-4 sm:grid-cols-3">
+            <div className="rounded-2xl bg-secondary/50 p-4">
+              <dt className="text-sm font-bold text-foreground">
+                Free &amp; Open Access
+              </dt>
+              <dd className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                Browse semester 1–8 study links and video solution references
+                without mandatory login.
+              </dd>
+            </div>
+            <div className="rounded-2xl bg-secondary/50 p-4">
+              <dt className="text-sm font-bold text-foreground">
+                Branch &amp; Subject Filter
+              </dt>
+              <dd className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                Filter materials across CSE, IT, ECE, EE, ME, and CE by subject
+                name, code, or semester.
+              </dd>
+            </div>
+            <div className="rounded-2xl bg-secondary/50 p-4">
+              <dt className="text-sm font-bold text-foreground">
+                Independent Directory
+              </dt>
+              <dd className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                Built independently by student creators (PrepWave) and not
+                officially affiliated with AKTU.
+              </dd>
+            </div>
+          </dl>
+        </section>
 
         {/* Call to Action */}
         <section className="rounded-3xl bg-primary px-6 py-10 text-primary-foreground sm:px-10 sm:py-12">
