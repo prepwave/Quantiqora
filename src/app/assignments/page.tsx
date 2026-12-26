@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ResourcePageShell } from "@/components/ResourcePageShell";
+import { buildSocialMetadata } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "AKTU Subject-Wise Assignments & Solutions PDF",
@@ -11,12 +12,12 @@ export const metadata: Metadata = {
     "B.Tech Assignment Solutions AKTU",
   ],
   alternates: { canonical: "/assignments" },
-  openGraph: {
+  ...buildSocialMetadata({
     url: "/assignments",
     title: "Assignments & Solutions | Quantiqora",
     description:
       "Subject-wise assignments and solved PDFs for AKTU B.Tech semesters.",
-  },
+  }),
 };
 
 export default function AssignmentsPage() {

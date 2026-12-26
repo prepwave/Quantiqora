@@ -4,7 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CookieBanner } from "@/components/CookieBanner";
-import { SITE_URL } from "@/lib/site";
+import { DEFAULT_OG_IMAGE, SITE_URL } from "@/lib/site";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s | Quantiqora",
   },
   description:
-    "Free AKTU B.Tech Previous Year Question Papers (PYQs), Quantum series solutions, semester & unit-wise handwritten/typed notes, syllabus, assignments, and video solutions — all in one place.",
+    "Free AKTU B.Tech PYQs, Quantum series solutions, unit-wise handwritten & typed notes, syllabus, and important questions — organized semester-wise.",
   keywords: [
     "Quantiqora",
     "quantiqora.in",
@@ -63,21 +63,14 @@ export const metadata: Metadata = {
     title: "Quantiqora | AKTU PYQs, Notes, Quantum & Exam Preparation Hub",
     description:
       "Free AKTU PYQs, Quantum solutions, handwritten & typed notes, important questions, and syllabus organized semester-wise and branch-wise.",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 675,
-        alt: "Quantiqora | Your Complete Exam Preparation Hub",
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "Quantiqora | AKTU PYQs, Notes, Quantum & Exam Preparation Hub",
     description:
       "AKTU PYQs, Quantum solutions, unit-wise notes, and exam prep resources in one place.",
-    images: ["/og-image.jpg"],
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 

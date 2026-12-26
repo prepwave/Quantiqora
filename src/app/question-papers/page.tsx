@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ResourcePageShell } from "@/components/ResourcePageShell";
+import { buildSocialMetadata } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "AKTU Question Papers (PYQs) — Semester & Branch Wise PDF",
@@ -13,12 +14,12 @@ export const metadata: Metadata = {
     "AKTU Solved PYQ",
   ],
   alternates: { canonical: "/question-papers" },
-  openGraph: {
+  ...buildSocialMetadata({
     url: "/question-papers",
     title: "AKTU Question Papers (PYQs) | Quantiqora",
     description:
       "Subject-wise and semester-wise AKTU previous year question papers with View & Download PDF support.",
-  },
+  }),
 };
 
 export default function QuestionPapersPage() {

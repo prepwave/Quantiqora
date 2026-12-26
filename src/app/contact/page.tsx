@@ -2,17 +2,19 @@ import type { Metadata } from "next";
 import { FileUp, Mail, MessageSquare } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ContactForm } from "@/components/ContactForm";
+import { buildSocialMetadata } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact & Contribute",
   description:
     "Reach out to the Quantiqora team to share AKTU PYQs, notes, Quantum PDFs, or suggest new subjects and solution videos.",
   alternates: { canonical: "/contact" },
-  openGraph: {
+  ...buildSocialMetadata({
+    url: "/contact",
     title: "Contact & Contribute | Quantiqora",
     description:
       "Send a message or contribute Google Drive study material links to Quantiqora.",
-  },
+  }),
 };
 
 export default function ContactPage() {

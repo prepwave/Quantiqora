@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ResourcePageShell } from "@/components/ResourcePageShell";
+import { buildSocialMetadata } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "AKTU Lecture Notes & Syllabus PDF — Unit-Wise Study Material",
@@ -13,12 +14,12 @@ export const metadata: Metadata = {
     "B.Tech Semester Notes AKTU",
   ],
   alternates: { canonical: "/notes" },
-  openGraph: {
+  ...buildSocialMetadata({
     url: "/notes",
     title: "Lecture Notes & Syllabus | Quantiqora",
     description:
       "Unit-wise handwritten & typed AKTU notes plus branch-wise syllabus PDFs.",
-  },
+  }),
 };
 
 export default function NotesPage() {

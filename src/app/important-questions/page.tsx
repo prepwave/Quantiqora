@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ResourcePageShell } from "@/components/ResourcePageShell";
+import { buildSocialMetadata } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "AKTU Important Questions & Exam Question Banks",
@@ -12,12 +13,12 @@ export const metadata: Metadata = {
     "AKTU Exam Preparation",
   ],
   alternates: { canonical: "/important-questions" },
-  openGraph: {
+  ...buildSocialMetadata({
     url: "/important-questions",
     title: "Important Questions | Quantiqora",
     description:
       "Exam-focused short and long-answer important questions for AKTU students.",
-  },
+  }),
 };
 
 export default function ImportantQuestionsPage() {

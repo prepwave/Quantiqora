@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ResourcePageShell } from "@/components/ResourcePageShell";
+import { buildSocialMetadata } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "AKTU Quantum Series & Unit-Wise Solutions PDF",
@@ -12,12 +13,12 @@ export const metadata: Metadata = {
     "B.Tech Quantum All Semesters",
   ],
   alternates: { canonical: "/quantum" },
-  openGraph: {
+  ...buildSocialMetadata({
     url: "/quantum",
     title: "Quantum Solutions | Quantiqora",
     description:
       "Subject-wise and unit-wise AKTU Quantum book solutions and solved papers.",
-  },
+  }),
 };
 
 export default function QuantumPage() {

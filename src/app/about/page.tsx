@@ -10,17 +10,19 @@ import {
   Video,
 } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { buildSocialMetadata } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About Quantiqora",
   description:
     "Learn about Quantiqora — our mission to organize AKTU PYQs, Quantum solutions, notes, syllabus, and solution videos in one clean, student-first hub.",
   alternates: { canonical: "/about" },
-  openGraph: {
+  ...buildSocialMetadata({
+    url: "/about",
     title: "About Quantiqora | Your Complete Exam Preparation Hub",
     description:
       "Why we built Quantiqora for AKTU students and how we plan to expand across Indian universities.",
-  },
+  }),
 };
 
 const PILLARS = [
