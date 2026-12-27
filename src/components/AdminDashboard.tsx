@@ -10,6 +10,7 @@ import {
   EyeOff,
   FileUp,
   History,
+  IndianRupee,
   Loader2,
   LogIn,
   LogOut,
@@ -17,9 +18,15 @@ import {
   Plus,
   Scale,
   Shield,
+  Sparkles,
   Trash2,
   Video,
 } from "lucide-react";
+import type {
+  PrepWaveCategory,
+  PrepWaveItem,
+  UpiOrder,
+} from "@/lib/serverDb";
 import {
   BRANCHES,
   CATEGORY_META,
@@ -47,7 +54,9 @@ type AdminTab =
   | "manage"
   | "inbox"
   | "rights"
-  | "audit";
+  | "audit"
+  | "prepwave"
+  | "orders";
 
 interface ContactMsg {
   id: string;
@@ -141,16 +150,28 @@ export function AdminDashboard() {
   const [inboxMessages, setInboxMessages] = useState<ContactMsg[]>([]);
   const [takedowns, setTakedowns] = useState<TakedownItem[]>([]);
   const [auditLogs, setAuditLogs] = useState<AuditItem[]>([]);
+  const [prepwaveItems, setPrepwaveItems] = useState<PrepWaveItem[]>([]);
+  const [upiOrders, setUpiOrders] = useState<UpiOrder[]>([]);
+  const [pwTitle, setPwTitle] = useState("");
+  const [pwSubject, setPwSubject] = useState("");
+  const [pwBoard, setPwBoard] = useState("CBSE Class 10 / AKTU");
+  const [pwCategory, setPwCategory] = useState<PrepWaveCategory>("pyq-solution");
+  const [pwYoutubeUrl, setPwYoutubeUrl] = useState("");
+  const [pwContent, setPwContent] = useState("");
+  const [pwPdfUrl, setPwPdfUrl] = useState("");
+  const [pwPrice, setPwPrice] = useState("0");
   const [rightsFilter, setRightsFilter] = useState<RightsStatus | "all">(
     "UNKNOWN_RIGHTS"
   );
 
   const loadAdminData = async () => {
     try {
-      const [msgRes, tdRes, resAll] = await Promise.all([
+      const [msgRes, tdRes, resAll, pwRes, ordRes] = await Promise.all([
         fetch("/api/contact", { cache: "no-store" }),
         fetch("/api/takedown", { cache: "no-store" }),
         fetch("/api/resources?includeAll=1", { cache: "no-store" }),
+        fetch("/api/prepwave?includeAll=1", { cache: "no-store" }),
+        fetch("/api/prepwave/orders", { cache: "no-store" }),
       ]);
 
       if (msgRes.ok) {
@@ -169,8 +190,84 @@ export function AdminDashboard() {
         if (r.resources) setAllAdminResources(r.resources);
         if (r.auditLogs) setAuditLogs(r.auditLogs);
       }
+      if (pwRes.ok) {
+        const p = (await pwRes.json()) as { items?: PrepWaveItem[] };
+        if (p.items) setPrepwaveItems(p.items);
+      }
+      if (ordRes.ok) {
+        const o = (await ordRes.json()) as { orders?: UpiOrder[] };
+        if (o.orders) setUpiOrders(o.orders);
+      }
     } catch {
       // Ignore transient errors
+    }
+  };
+
+  const handleAddPrepWaveItem = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStatusMessage("");
+    const res = await fetch("/api/prepwave", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        title: pwTitle,
+        subject: pwSubject,
+        boardOrCourse: pwBoard,
+        category: pwCategory,
+        youtubeUrl: pwYoutubeUrl,
+        relatedContent: pwContent,
+        pdfUrl: pwPdfUrl,
+        priceInr: Number(pwPrice) || 0,
+      }),
+    });
+    const data = (await res.json()) as { error?: string; item?: PrepWaveItem };
+    if (!res.ok) {
+      setStatusMessage(data.error || "Could not add PrepWave item.");
+      return;
+    }
+    setPwTitle("");
+    setPwSubject("");
+    setPwYoutubeUrl("");
+    setPwContent("");
+    setPwPdfUrl("");
+    setPwPrice("0");
+    setStatusMessage(`Added PrepWave Special item: ${data.item?.title ?? ""}`);
+    await loadAdminData();
+  };
+
+  const handleDeletePrepWaveItem = async (id: string) => {
+    const res = await fetch(`/api/prepwave?id=${encodeURIComponent(id)}`, {
+      method: "DELETE",
+    });
+    if (res.ok) {
+      setStatusMessage("PrepWave Special item deleted.");
+      await loadAdminData();
+    }
+  };
+
+  const handleOrderDecision = async (
+    id: string,
+    action: "approve" | "reject"
+  ) => {
+    const res = await fetch("/api/prepwave/orders", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, action }),
+    });
+    const data = (await res.json()) as {
+      ok?: boolean;
+      accessCode?: string;
+      error?: string;
+    };
+    if (res.ok) {
+      setStatusMessage(
+        action === "approve"
+          ? `Order approved! Access Code: ${data.accessCode ?? ""}`
+          : "Order rejected."
+      );
+      await loadAdminData();
+    } else {
+      setStatusMessage(data.error || "Order action failed.");
     }
   };
 
@@ -635,6 +732,32 @@ export function AdminDashboard() {
         >
           <History className="h-4 w-4" aria-hidden="true" />
           6. Audit Logs ({auditLogs.length})
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab("prepwave")}
+          className={cn(
+            "inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors",
+            activeTab === "prepwave"
+              ? "bg-primary text-primary-foreground"
+              : "border border-border bg-surface text-foreground hover:bg-secondary"
+          )}
+        >
+          <Sparkles className="h-4 w-4" aria-hidden="true" />
+          7. PrepWave Special ({prepwaveItems.length})
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab("orders")}
+          className={cn(
+            "inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors",
+            activeTab === "orders"
+              ? "bg-primary text-primary-foreground"
+              : "border border-border bg-surface text-foreground hover:bg-secondary"
+          )}
+        >
+          <IndianRupee className="h-4 w-4" aria-hidden="true" />
+          8. UPI Orders ({upiOrders.length})
         </button>
       </div>
 
@@ -1350,6 +1473,196 @@ export function AdminDashboard() {
                     </span>
                   </div>
                   <p className="mt-1 text-muted">{log.details}</p>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {activeTab === "prepwave" && (
+        <div className="grid gap-6 lg:grid-cols-2">
+          <form
+            onSubmit={handleAddPrepWaveItem}
+            className="space-y-4 rounded-2xl border border-border bg-surface p-6"
+          >
+            <h2 className="text-lg font-bold text-foreground">
+              Add PrepWave Special (Video + Notes/PYQ PDF)
+            </h2>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <input
+                type="text"
+                required
+                value={pwTitle}
+                onChange={(e) => setPwTitle(e.target.value)}
+                placeholder="Title (e.g. Real Numbers One Shot + PYQ PDF)"
+                className="sm:col-span-2 h-10 rounded-xl border border-border bg-background px-3 text-sm"
+              />
+              <input
+                type="text"
+                required
+                value={pwSubject}
+                onChange={(e) => setPwSubject(e.target.value)}
+                placeholder="Subject (e.g. Class 10 Maths / DBMS)"
+                className="h-10 rounded-xl border border-border bg-background px-3 text-sm"
+              />
+              <input
+                type="text"
+                value={pwBoard}
+                onChange={(e) => setPwBoard(e.target.value)}
+                placeholder="Board / Course (e.g. CBSE Class 10)"
+                className="h-10 rounded-xl border border-border bg-background px-3 text-sm"
+              />
+              <select
+                value={pwCategory}
+                onChange={(e) =>
+                  setPwCategory(e.target.value as PrepWaveCategory)
+                }
+                className="h-10 rounded-xl border border-border bg-background px-3 text-sm"
+              >
+                <option value="pyq-solution">PYQ Solution</option>
+                <option value="notes">Notes</option>
+                <option value="important-pdf">Important PDF</option>
+                <option value="one-shot">One Shot</option>
+              </select>
+              <input
+                type="number"
+                min={0}
+                max={9999}
+                value={pwPrice}
+                onChange={(e) => setPwPrice(e.target.value)}
+                placeholder="Price INR (0 = Free)"
+                className="h-10 rounded-xl border border-border bg-background px-3 text-sm"
+              />
+              <input
+                type="url"
+                value={pwYoutubeUrl}
+                onChange={(e) => setPwYoutubeUrl(e.target.value)}
+                placeholder="YouTube Video / Live URL"
+                className="sm:col-span-2 h-10 rounded-xl border border-border bg-background px-3 text-sm"
+              />
+              <input
+                type="url"
+                value={pwPdfUrl}
+                onChange={(e) => setPwPdfUrl(e.target.value)}
+                placeholder="Google Drive PDF URL (hidden until approved if Price > 0)"
+                className="sm:col-span-2 h-10 rounded-xl border border-border bg-background px-3 text-sm"
+              />
+              <textarea
+                required
+                rows={4}
+                value={pwContent}
+                onChange={(e) => setPwContent(e.target.value)}
+                placeholder="Related study content / topics / formulas shown right below the YouTube video..."
+                className="sm:col-span-2 rounded-xl border border-border bg-background p-3 text-sm"
+              />
+            </div>
+            <button
+              type="submit"
+              className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground hover:opacity-90"
+            >
+              <Plus className="h-4 w-4" />
+              Publish PrepWave Special Item
+            </button>
+          </form>
+
+          <div className="space-y-3 rounded-2xl border border-border bg-surface p-6">
+            <h2 className="text-lg font-bold text-foreground">
+              Published PrepWave Special ({prepwaveItems.length})
+            </h2>
+            {prepwaveItems.length === 0 ? (
+              <p className="text-sm text-muted">No items added yet.</p>
+            ) : (
+              <div className="max-h-[480px] space-y-2.5 overflow-y-auto">
+                {prepwaveItems.map((item) => (
+                  <div
+                    key={item.id}
+                    className="flex items-start justify-between gap-3 rounded-xl border border-border bg-surface-elevated p-3 text-xs"
+                  >
+                    <div>
+                      <p className="font-bold text-foreground">{item.title}</p>
+                      <p className="text-muted">
+                        {item.subject} &bull; {item.boardOrCourse} &bull;{" "}
+                        {item.priceInr > 0 ? `₹${item.priceInr}` : "FREE"}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => void handleDeletePrepWaveItem(item.id)}
+                      className="rounded-lg border border-red-500/30 px-2.5 py-1 text-red-600 hover:bg-red-500/10"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {activeTab === "orders" && (
+        <div className="rounded-2xl border border-border bg-surface p-6">
+          <h2 className="mb-2 text-lg font-bold text-foreground">
+            Direct UPI Orders (`9838704990@axl`) — {upiOrders.length}
+          </h2>
+          <p className="mb-4 text-xs text-muted">
+            Match the 12-digit UTR in your bank/UPI app, then click{" "}
+            <strong>Approve</strong> to generate an Access Code for the student.
+          </p>
+          {upiOrders.length === 0 ? (
+            <p className="text-sm text-muted">No UPI orders submitted yet.</p>
+          ) : (
+            <div className="space-y-3">
+              {upiOrders.map((ord) => (
+                <div
+                  key={ord.id}
+                  className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-surface-elevated p-4 text-xs"
+                >
+                  <div className="space-y-1">
+                    <p className="text-sm font-bold text-foreground">
+                      {ord.itemTitle} — ₹{ord.amountInr}
+                    </p>
+                    <p className="text-muted">
+                      Buyer: <strong>{ord.buyerName}</strong> ({ord.buyerContact}
+                      ) &bull; UTR:{" "}
+                      <code className="rounded bg-secondary px-1.5 py-0.5 font-bold text-foreground">
+                        {ord.utrNumber}
+                      </code>
+                    </p>
+                    <p className="text-muted">
+                      Status: <strong>{ord.status}</strong>
+                      {ord.accessCode && (
+                        <>
+                          {" "}
+                          &bull; Access Code:{" "}
+                          <code className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-bold text-emerald-700 dark:text-emerald-300">
+                            {ord.accessCode}
+                          </code>
+                        </>
+                      )}
+                    </p>
+                  </div>
+                  <div className="flex gap-2">
+                    {ord.status !== "APPROVED" && (
+                      <button
+                        type="button"
+                        onClick={() => void handleOrderDecision(ord.id, "approve")}
+                        className="rounded-lg bg-primary px-3 py-1.5 font-bold text-primary-foreground hover:opacity-90"
+                      >
+                        Approve &amp; Generate Code
+                      </button>
+                    )}
+                    {ord.status !== "REJECTED" && (
+                      <button
+                        type="button"
+                        onClick={() => void handleOrderDecision(ord.id, "reject")}
+                        className="rounded-lg border border-red-500/30 px-3 py-1.5 font-semibold text-red-600 hover:bg-red-500/10"
+                      >
+                        Reject
+                      </button>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>

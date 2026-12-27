@@ -6,6 +6,7 @@ const RESOURCE_LINKS = [
   { href: "/question-papers", label: "Question Papers (PYQs)" },
   { href: "/notes", label: "Lecture Notes & Syllabus" },
   { href: "/quantum", label: "Quantum Solutions" },
+  { href: "/prepwave-special", label: "PrepWave Special (Video + PDF)" },
   { href: "/important-questions", label: "Important Questions" },
   { href: "/assignments", label: "Assignments" },
 ];

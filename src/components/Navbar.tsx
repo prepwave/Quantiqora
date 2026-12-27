@@ -12,6 +12,7 @@ const NAV_LINKS = [
   { href: "/question-papers", label: "Question Papers" },
   { href: "/notes", label: "Notes" },
   { href: "/quantum", label: "Quantum" },
+  { href: "/prepwave-special", label: "PrepWave Special" },
   { href: "/important-questions", label: "Important Qs" },
   { href: "/assignments", label: "Assignments" },
   { href: "/about", label: "About" },

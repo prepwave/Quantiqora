@@ -39,12 +39,49 @@ export interface AuditLogEntry {
   timestamp: string;
 }
 
+export type PrepWaveCategory =
+  | "pyq-solution"
+  | "notes"
+  | "important-pdf"
+  | "one-shot";
+
+export interface PrepWaveItem {
+  id: string;
+  title: string;
+  subject: string;
+  boardOrCourse: string;
+  category: PrepWaveCategory;
+  youtubeUrl: string;
+  relatedContent: string;
+  pdfUrl: string;
+  priceInr: number;
+  dateAdded: string;
+  published: boolean;
+}
+
+export interface UpiOrder {
+  id: string;
+  itemId: string;
+  itemTitle: string;
+  amountInr: number;
+  buyerName: string;
+  buyerContact: string;
+  utrNumber: string;
+  status: "PENDING_VERIFICATION" | "APPROVED" | "REJECTED";
+  accessCode: string;
+  createdAt: string;
+  reviewedAt?: string;
+  reviewNote?: string;
+}
+
 export interface ServerDatabase {
   subjects: SubjectItem[];
   resources: Resource[];
   messages?: ContactMessage[];
   takedowns?: TakedownRequest[];
   auditLogs?: AuditLogEntry[];
+  prepwaveItems?: PrepWaveItem[];
+  upiOrders?: UpiOrder[];
 }
 
 const initialDb: ServerDatabase = {
@@ -57,6 +94,8 @@ const initialDb: ServerDatabase = {
   messages: [],
   takedowns: [],
   auditLogs: [],
+  prepwaveItems: [],
+  upiOrders: [],
 };
 
 // In-memory store for edge/serverless runtimes where filesystem is read-only
@@ -66,6 +105,8 @@ let memoryDb: ServerDatabase = {
   messages: [],
   takedowns: [],
   auditLogs: [],
+  prepwaveItems: [],
+  upiOrders: [],
 };
 
 export async function readServerDb(): Promise<ServerDatabase> {
@@ -91,6 +132,12 @@ export async function readServerDb(): Promise<ServerDatabase> {
       auditLogs: Array.isArray(parsed.auditLogs)
         ? parsed.auditLogs
         : memoryDb.auditLogs ?? [],
+      prepwaveItems: Array.isArray(parsed.prepwaveItems)
+        ? parsed.prepwaveItems
+        : memoryDb.prepwaveItems ?? [],
+      upiOrders: Array.isArray(parsed.upiOrders)
+        ? parsed.upiOrders
+        : memoryDb.upiOrders ?? [],
     };
   } catch {
     return memoryDb;

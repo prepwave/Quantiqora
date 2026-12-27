@@ -7,6 +7,7 @@ const HIGH_PRIORITY_ROUTES = new Set([
   "/question-papers",
   "/notes",
   "/quantum",
+  "/prepwave-special",
   "/important-questions",
   "/assignments",
 ]);
@@ -24,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/question-papers",
     "/notes",
     "/quantum",
+    "/prepwave-special",
     "/important-questions",
     "/assignments",
     "/about",
