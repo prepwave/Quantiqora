@@ -23,6 +23,20 @@ export type RightsStatus =
   | "TAKEDOWN_REQUESTED"
   | "REMOVED";
 
+export const PUBLIC_RIGHTS_STATUSES = new Set<RightsStatus>([
+  "VERIFIED_PERMISSION",
+  "OFFICIAL_PUBLIC_SOURCE",
+  "OPEN_LICENSE",
+]);
+
+export function isPubliclyVisibleResource(
+  resource: Pick<Resource, "rightsStatus">
+): boolean {
+  return Boolean(
+    resource.rightsStatus && PUBLIC_RIGHTS_STATUSES.has(resource.rightsStatus)
+  );
+}
+
 export interface SubjectItem {
   id: string;
   name: string;

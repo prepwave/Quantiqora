@@ -2,7 +2,11 @@ import { NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/adminAuth";
 import { createAuditEntry, readServerDb, writeServerDb } from "@/lib/serverDb";
 import { isSameOriginRequest, sanitizeText } from "@/lib/security";
-import type { Resource, RightsStatus } from "@/data/resources";
+import {
+  isPubliclyVisibleResource,
+  type Resource,
+  type RightsStatus,
+} from "@/data/resources";
 
 const VALID_RIGHTS_STATUSES = new Set<RightsStatus>([
   "VERIFIED_PERMISSION",
@@ -13,12 +17,6 @@ const VALID_RIGHTS_STATUSES = new Set<RightsStatus>([
   "TAKEDOWN_REQUESTED",
   "REMOVED",
 ]);
-
-function isPubliclyVisible(r: Resource): boolean {
-  return (
-    r.rightsStatus !== "REMOVED" && r.rightsStatus !== "TAKEDOWN_REQUESTED"
-  );
-}
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -37,7 +35,7 @@ export async function GET(request: Request) {
   }
 
   return NextResponse.json({
-    resources: db.resources.filter(isPubliclyVisible),
+    resources: db.resources.filter(isPubliclyVisibleResource),
   });
 }
 
@@ -128,7 +126,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       resource,
-      resources: db.resources.filter(isPubliclyVisible),
+      resources: db.resources.filter(isPubliclyVisibleResource),
     });
   } catch {
     return NextResponse.json({ error: "Invalid request" }, { status: 400 });
@@ -252,6 +250,6 @@ export async function DELETE(request: Request) {
   await writeServerDb(db);
 
   return NextResponse.json({
-    resources: db.resources.filter(isPubliclyVisible),
+    resources: db.resources.filter(isPubliclyVisibleResource),
   });
 }

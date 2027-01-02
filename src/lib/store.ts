@@ -2,15 +2,16 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import bundledDb from "../../data/db.json";
-import type { Resource, SubjectItem } from "@/data/resources";
+import {
+  isPubliclyVisibleResource,
+  type Resource,
+  type SubjectItem,
+} from "@/data/resources";
 
 const STORE_EVENT = "quantiqora-store-updated";
 
 const INITIAL_RESOURCES: Resource[] = Array.isArray(bundledDb.resources)
-  ? (bundledDb.resources as Resource[]).filter(
-      (r) =>
-        r.rightsStatus !== "REMOVED" && r.rightsStatus !== "TAKEDOWN_REQUESTED"
-    )
+  ? (bundledDb.resources as Resource[]).filter(isPubliclyVisibleResource)
   : [];
 const INITIAL_SUBJECTS: SubjectItem[] = Array.isArray(bundledDb.subjects)
   ? (bundledDb.subjects as SubjectItem[])
@@ -48,7 +49,7 @@ export async function refreshStore(): Promise<void> {
 
     if (resRes.ok) {
       const data = (await resRes.json()) as { resources?: Resource[] };
-      if (Array.isArray(data.resources) && data.resources.length > 0) {
+      if (Array.isArray(data.resources)) {
         serverResources = data.resources;
       }
     }
